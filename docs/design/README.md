@@ -54,4 +54,4 @@ Interactions to reproduce:
 | Radius | cards 16–20px, buttons 12px or pill, tags 5px |
 
 Headings are bold with tight letter-spacing (about -0.035em). Monospace is used for small labels,
-dates, tags and the `Aquino DEV` logo (with a blinking cursor).
+dates, tags and the `aquino.dev` logo (with a blinking cursor).

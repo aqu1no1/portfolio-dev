@@ -2,7 +2,7 @@
 export const profile = {
   name: "Maurício Aquino",
   fullName: "Mauricio Alves de Aquino",
-  siteName: "Aquino DEV",
+  domain: "aquino.dev",
   siteUrl: "https://aquino.dev",
   email: "contato.aqu1no1dev@gmail.com",
   github: "https://github.com/aqu1no1",

@@ -6,7 +6,7 @@ structured content (projects, road, stack, work, etc.) is described per section.
 
 ## Identity
 
-- Name: **Maurício Aquino** (logo: `Aquino DEV`)
+- Name: **Maurício Aquino** (logo: `aquino.dev`)
 - Full name (TCC): Mauricio Alves de Aquino
 - From: São Bernardo do Campo, SP. Lives in Cornélio Procópio, PR
 - Email: `contato.aqu1no1dev@gmail.com`

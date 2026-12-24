@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/icon.svg" width="110" alt="Ícone do projeto" />
 
-  # Aquino DEV — Web
+  # aquino.dev — Web
 
   Portfólio pessoal de Maurício Aquino: trajetória, experiência, projetos e contato, em inglês e português.
 </div>

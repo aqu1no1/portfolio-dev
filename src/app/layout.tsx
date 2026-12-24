@@ -14,13 +14,13 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: `${profile.siteName} — Full Stack Developer`, template: `%s · ${profile.siteName}` },
+  title: { default: `Portfolio · ${profile.name}`, template: `%s · ${profile.name}` },
   description,
   openGraph: {
     type: "website",
     url: "/",
-    siteName: profile.siteName,
-    title: `${profile.siteName} — ${profile.name}, Full Stack Developer`,
+    siteName: profile.domain,
+    title: `${profile.name} — Full Stack Developer`,
     description,
     locale: "en_US",
     alternateLocale: "pt_BR",

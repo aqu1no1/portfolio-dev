@@ -16,7 +16,7 @@ export async function sendContact(_prev: ContactResult, form: FormData): Promise
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL || "Aquino DEV <onboarding@resend.dev>",
+        from: process.env.CONTACT_FROM_EMAIL || "aquino.dev <onboarding@resend.dev>",
         to: [to],
         reply_to: input.email,
         subject: contactSubject(input),

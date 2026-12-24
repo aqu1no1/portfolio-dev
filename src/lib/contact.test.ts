@@ -29,7 +29,7 @@ describe("parseContact", () => {
 describe("contactMailto", () => {
   it("builds an encoded mailto link with subject and signature", () => {
     const input = { topic: "freelance" as const, name: "Ana", email: "ana@example.com", message: "Oi & tudo bem?" };
-    expect(contactSubject(input)).toBe("[Aquino DEV] Freelance project — Ana");
+    expect(contactSubject(input)).toBe("[aquino.dev] Freelance project — Ana");
     const url = contactMailto("me@example.com", input);
     expect(url.startsWith("mailto:me@example.com?subject=")).toBe(true);
     expect(decodeURIComponent(url.split("&body=")[1])).toBe("Oi & tudo bem?\n\nAna <ana@example.com>");
