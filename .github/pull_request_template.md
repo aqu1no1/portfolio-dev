@@ -59,10 +59,10 @@
 
 ### Qualidade
 
-- [ ] `npm run lint`
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] `npm run typecheck`
+- [ ] `pnpm lint`
+- [ ] `pnpm typecheck`
+- [ ] `pnpm test`
+- [ ] `pnpm build`
 - [ ] Adicionei ou atualizei os testes da mudança
 - [ ] Não marquei verificações que não rodei; registrei em Evidências o que ficou só para a CI
 

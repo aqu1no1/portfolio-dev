@@ -3,8 +3,8 @@
 ## Situação atual
 
 - **CI:** o workflow `.github/workflows/ci.yml` roda em cada PR para a `main`, sem usar secrets.
-  - `quality`: lint, sintaxe dos scripts shell, testes, build e typecheck. O typecheck vem depois do build
-    porque usa os tipos gerados pelo Next.
+  - `quality`: lint, sintaxe dos scripts shell, typecheck, testes e build, com as dependências do
+    `pnpm-lock.yaml`.
   - `container-smoke`: gera a imagem do `Containerfile` e roda `scripts/smoke-test-image.sh`, que confere a
     home, `/setup`, a 404, o CSS e se o container roda sem root.
 - **Deploy:** Vercel, integrado ao GitHub. Cada push na `main` gera um deploy de produção e cada branch/PR

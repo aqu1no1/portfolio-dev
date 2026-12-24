@@ -18,12 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-node
-      - run: npm run lint
+      - uses: ./.github/actions/setup-node-pnpm
+      - run: pnpm lint
       - run: for script in scripts/*.sh; do sh -n "$script"; done
-      - run: npm test
-      - run: npm run build
-      - run: npm run typecheck
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
 
   container-smoke:
     name: container-smoke

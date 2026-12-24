@@ -6,14 +6,16 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS deps
 
-COPY package.json package-lock.json ./
-RUN npm ci
+RUN corepack enable
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 FROM deps AS builder
 
 COPY . .
 RUN --mount=type=secret,id=github_token \
-  GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null || true)" npm run build
+  GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null || true)" pnpm build
 
 FROM base AS runner
 

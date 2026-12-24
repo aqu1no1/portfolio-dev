@@ -1,6 +1,6 @@
 # Stack
 
-Versões instaladas (ver `package-lock.json`). Node.js 24.
+Versões instaladas (ver `pnpm-lock.yaml`). Node.js 24.
 
 ## Dependências
 
@@ -19,7 +19,7 @@ Versões instaladas (ver `package-lock.json`). Node.js 24.
 
 | Biblioteca | Versão | Função |
 | --- | --- | --- |
-| `typescript` | 5.9.3 | Tipagem (`npm run typecheck`) |
+| `typescript` | 5.9.3 | Tipagem (`pnpm typecheck`) |
 | `vitest` | 5.0.3 | Testes |
 | `@testing-library/react` + `@testing-library/dom` | 16.3.3 | Teste do `LanguageProvider` |
 | `jsdom` | 30.1.1 | Ambiente de DOM dos testes |
