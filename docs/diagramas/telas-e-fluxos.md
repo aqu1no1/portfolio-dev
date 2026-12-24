@@ -55,13 +55,18 @@ sequenceDiagram
   participant R as Resend
   V->>F: escolhe o assunto, preenche e envia
   F->>A: FormData
-  A->>A: parseContact
-  alt campos inválidos
+  A->>A: campo invisível, parseContact
+  alt campo invisível preenchido
+    A-->>F: sent, sem enviar nada
+  else campos inválidos
     A-->>F: invalid + campos digitados
     F-->>V: mensagens de erro embaixo dos campos
   else sem RESEND_API_KEY
     A-->>F: unconfigured + mailto
     F-->>V: abre o app de e-mail com a mensagem
+  else limite atingido
+    A-->>F: limited + campos digitados
+    F-->>V: pede para tentar mais tarde
   else enviado
     A->>R: POST /emails
     R-->>A: 200

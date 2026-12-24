@@ -25,6 +25,8 @@
 | `src/lib/heatmap.test.ts` | 52 semanas, níveis de cor, posição dos dias |
 | `src/lib/beecrowd.test.ts` | Leitura do JSON e URL do perfil |
 | `src/lib/contact.test.ts` | Validação do formulário, assunto e link `mailto:` |
+| `src/lib/rate-limit.test.ts`, `src/lib/contact-limit.test.ts` | Janela deslizante, limite por visitante, teto diário e máximo de chaves |
+| `src/app/actions/contact.test.ts` | Campo invisível, limite de envios e campos inválidos na Server Action |
 | `src/data/projects.test.ts` | Ids únicos, capa nos projetos em destaque, destaques em todos |
 
 `server-only` é trocado por um módulo vazio no `vitest.config.mts`, então as funções de `lib/` podem ser
