@@ -1,0 +1,17 @@
+{
+  "isSample": true,
+  "solved": "[000]",
+  "points": "[0,000]",
+  "rank": { "global": "[#00,000]", "brazil": "[#0,000]", "utfpr": "[#00]" },
+  "languages": ["[C]", "[Python]", "[Java]"],
+  "categories": [
+    { "name": "Beginner", "solved": 40 },
+    { "name": "Ad-Hoc", "solved": 18 },
+    { "name": "Strings", "solved": 12 },
+    { "name": "Data Structures", "solved": 9 },
+    { "name": "Mathematics", "solved": 14 },
+    { "name": "Paradigms", "solved": 5 },
+    { "name": "Graph", "solved": 4 },
+    { "name": "SQL", "solved": 8 }
+  ]
+}

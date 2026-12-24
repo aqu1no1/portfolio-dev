@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme inline {
+  --color-bg: #000000;
+  --color-terminal: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #111111;
+  --color-line: #1a1a1a;
+  --color-line-strong: #262626;
+  --color-ink: #fafafa;
+  --color-text: #e5e5e5;
+  --color-body: #b4b4b4;
+  --color-muted: #8a8a8a;
+  --color-faint: #5c5c5c;
+  --color-accent: #58a6ff;
+  --color-accent-soft: #dbeafe;
+  --color-live: #4ade80;
+  --color-badge: #0f2a4a;
+  --color-badge-ink: #bfdbfe;
+
+  --font-sans: var(--font-geist), "Helvetica Neue", sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, monospace;
+
+  --animate-bounce-soft: bounce-soft 2s ease-in-out infinite;
+  --animate-pulse-accent: pulse-accent 2s ease-out infinite;
+  --animate-pulse-live: pulse-live 2s ease-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-hole-spin: hole-spin 18s linear infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #e5e5e5;
+  --surface: #0a0a0a;
+  --surface-secondary: #111111;
+  --overlay: #0a0a0a;
+  --border: #262626;
+  --accent: #58a6ff;
+  --accent-foreground: #000000;
+  --focus: #58a6ff;
+}
+
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes pulse-accent {
+  0% {
+    box-shadow: 0 0 0 0 #58a6ff;
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes pulse-live {
+  0% {
+    box-shadow: 0 0 0 0 #4ade80;
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes hole-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes packet {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--packet-distance, 300px));
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.enter {
+  opacity: 0;
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.d1 {
+  animation-delay: 0.05s;
+}
+.d2 {
+  animation-delay: 0.18s;
+}
+.d3 {
+  animation-delay: 0.31s;
+}
+.d4 {
+  animation-delay: 0.44s;
+}
+.d5 {
+  animation-delay: 0.6s;
+}
+
+.packet {
+  animation: packet 3.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.lift {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-line-strong);
+}
+.shot {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lift:hover .shot {
+  transform: scale(1.03);
+}
+
+.chip-hover {
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+.chip-hover:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.btn {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 30px -10px var(--color-accent);
+}
+.btn-ghost:hover {
+  border-color: var(--color-muted);
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .enter {
+    opacity: 1;
+  }
+  .packet {
+    opacity: 1;
+  }
+}

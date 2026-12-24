@@ -1,0 +1,130 @@
+# Content — Maurício Aquino portfolio
+
+All copy used in the site (design: home EN/PT, `/setup` and 404). UI strings (both languages) are in the dictionary table at the end;
+structured content (projects, road, stack, work, etc.) is described per section. Anything in
+`[brackets]` is a placeholder waiting for real content.
+
+## Identity
+
+- Name: **Maurício Aquino** (logo: `aquino.dev`)
+- Full name (TCC): Mauricio Alves de Aquino
+- From: São Bernardo do Campo, SP. Lives in Cornélio Procópio, PR
+- Email: `contato.aqu1no1dev@gmail.com`
+- GitHub: https://github.com/aqu1no1
+- LinkedIn: https://www.linkedin.com/in/mauricio-aquino-b426a9265/
+- Résumé: `[resume.pdf]`
+
+## Intro
+
+- "Hi, I'm / Maurício Aquino." + lead line + story (`story` in the dictionary), buttons "See my work" / "Get in touch"
+- Terminal card: `whoami` (photo `[photo]`, name, role) and `cat about.json` (from, now, studying, semester,
+  work, stack, languages — English level is `[level]`)
+
+## Order of the home
+
+Hero → Unect Jr. → G4tech → Projects → From the database to the screen → Technologies I use (+ setup card)
+→ GitHub activity → Problem solving → The road so far → Technical Degree in Mechatronics → Now →
+Recommendations → Contact (+ form) → footer.
+
+## From the database to the screen
+
+Three layers (`src/data/layers.ts`): Interface `<UI />` (React, React Native, Expo, Tailwind) · API & business
+rules `/api` (NestJS, Node.js, TypeScript, Jest) · Database `SELECT *` (PostgreSQL, TypeORM, Prisma).
+
+## Road
+
+Six stops on a curve (`src/data/road.ts`): 2019 High school · 2020 Mechatronics · 2021 Hovercraft ·
+2024 UTFPR · 2025 First jobs · 2026 Now (selected by default).
+
+## Stack
+
+Rows (`src/data/stack.ts`): Languages · Frontend · Backend · Databases · ORMs · Testing · Infra ·
+At university (Java, C, C++) · Studying (.NET, Angular). Then the "Curious about my setup?" card → `/setup`.
+
+## Projects
+
+Two featured cards (Currency Converter API, Hovercraft) and a list (TEDI, Clinic platform, Personal
+portfolio). All text, bullets, tags and links are in `src/data/projects.ts`.
+
+## GitHub activity
+
+Contributions this year, public repos, longest streak, followers, contributions calendar, most used
+languages and pinned repositories — from the GitHub GraphQL API (`GITHUB_TOKEN`), sample data otherwise.
+
+## Now
+
+Studying · building · reading · next up (`src/data/now.ts`), with an "updated" date.
+
+## Setup page
+
+Machines (Lenovo LOQ 15IRX9, desktop PC), editors, systems, terminal, tools and AI (`src/data/setup.ts`).
+
+## Problem solving
+
+- LeetCode: profile `https://leetcode.com/u/[username]/` — solved by difficulty, ranking, acceptance,
+  max streak, main language, submission heatmap (last year), top topics. Fetched from the GraphQL API.
+- beecrowd: profile `https://judge.beecrowd.com/en/profile/[id]` — solved, points, global / Brazil / UTFPR
+  rank, languages, solved by category (Beginner, Ad-Hoc, Strings, Data Structures, Mathematics, Paradigms,
+  Graph, SQL). Manual JSON for now.
+- All numbers in the design are **sample data**.
+
+## Unect Jr.
+
+- Role: see `uRole` · Sep 2025 — present · part-time · hybrid · logo `unect.svg`
+- Description: see `uDesc`
+- Tags: NestJS, TypeScript, JavaScript, PostgreSQL, Docker, Jest
+- What I do: `/api` API development · `/rules` Business rules · `/db` Database · `/team` Advising the team
+- Events gallery (6 items, lightbox): `[event name]`, `[month YEAR]`, `[caption]`, `[photo]`
+
+## G4tech
+
+- Role: see `gRole` · Sep 2025 — present · part-time · on-site · logo `g4tech.svg`
+- Description: see `gDesc`
+- Tags: React, React Native, TypeScript, Node.js, NestJS, Tailwind, Jest, Vitest
+- Career path: Sep 2025 Software Development Intern → `[month YEAR]` (promoted) Full Stack Developer
+- Areas: Web (React) · Mobile (React Native) · Backend (Node.js · APIs)
+
+## Mechatronics
+
+- Etec Lauro Gomes · São Bernardo do Campo, SP · 2020 – 2021
+- Subjects: **Programming** (highlighted: where I chose software), Technical Drawing, Measurement and Control,
+  Manufacturing Technology, Mechanical Materials Technology, Principles of Electronics, Mechatronic Automation,
+  Electrical Installations and Controls, Computer Applications, Environmental and Occupational Safety
+- Hands-on in the final project: PIC18F4550, C · mikroC, Brushless & ESCs, Bluetooth, Autodesk Inventor
+- Quote (EN): "Mechatronics taught me to think in systems: every part has to talk to the others. Today I
+  apply the same idea from the database to the screen."
+
+## Recommendations
+
+Infinite marquee. Each card: "approved" badge, context tag, comment, trait tags, initials/photo, name,
+role · company. All placeholders — collect real ones (LinkedIn recommendations) and ask permission.
+
+| Context | Name | Role | Traits |
+| --- | --- | --- | --- |
+| work · G4tech | `[Name]` | `[Role] · G4tech` | `[proactive] [team player] [full stack]` |
+| work · Unect Jr. | `[Name]` | `[Role] · Unect Jr.` | `[problem solver] [backend] [reliable]` |
+| university · UTFPR | `[Name]` | `[Classmate] · UTFPR` | `[collaborative] [curious] [dedicated]` |
+| university · TEDI | `[Name]` | `[Professor / project lead] · UTFPR` | `[documentation] [ownership] [growth]` |
+
+## Missing content
+
+- [ ] Photo (`me.jpg`, shown in the hero terminal) and résumé PDF (then set `photo` / `resume` in `src/data/profile.ts`)
+- [ ] English level in the hero terminal (`termLanguages` in the dictionary)
+- [ ] G4tech promotion date (`promotedOn` in `src/data/work.ts`)
+- [ ] TEDI description and repo link (`src/data/projects.ts`)
+- [ ] Unect event photos with names and dates (`src/data/events.ts`)
+- [ ] "Now" cards: current subject, topic and source, book and author, next goal (`src/data/now.ts`)
+- [ ] LeetCode username (`leetcodeUsername`); beecrowd profile ID (`beecrowdId`) and numbers (`src/data/beecrowd.json`)
+- [ ] `GITHUB_TOKEN` on Vercel so the GitHub section shows real data
+- [ ] `RESEND_API_KEY` (and a verified sender in `CONTACT_FROM_EMAIL`) so the form sends e-mails
+- [ ] Real recommendations
+- [ ] 404 easter egg GIF (`[Chrollo GIF]` placeholder in `src/app/not-found.tsx`)
+- [ ] Link of the "Transparent One Dark" Zed theme (`src/data/setup.ts`, now pointing to the Zed extensions page)
+- [ ] Review the PT translations written during the build for strings that were English-only in the design
+      ("Now" cards, recommendations, setup page in EN, 404 in PT)
+
+## Dictionary (UI strings)
+
+All UI strings, in English and Portuguese, live in `src/content/dictionary.ts` (the test in
+`src/content/dictionary.test.ts` checks that both languages have the same keys). Content strings use
+`{ en, pt }` directly in the files under `src/data/`.
