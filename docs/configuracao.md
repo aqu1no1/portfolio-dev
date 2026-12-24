@@ -3,7 +3,7 @@
 ## Requisitos
 
 - Node.js 24 (ou 20.9+, mínimo do Next 16)
-- npm
+- pnpm 12 (a versão está no `packageManager` do `package.json`; `corepack enable` instala a certa)
 
 ## Ambiente
 
@@ -51,9 +51,9 @@ Tudo o que aparece na página é editável sem mexer em componentes:
 ## Execução
 
 ```bash
-npm run dev      # http://localhost:3000
-npm run build    # build de produção
-npm run start    # serve o build
+pnpm dev      # http://localhost:3000
+pnpm build    # build de produção
+pnpm start    # serve o build standalone, como na imagem
 ```
 
 ## Deploy

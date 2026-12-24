@@ -4,13 +4,15 @@
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção (também roda o TypeScript) |
-| `npm run start` | Serve o build |
-| `npm test` | Vitest uma vez |
-| `npm run test:watch` | Vitest em modo watch |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` |
+| `pnpm dev` | Servidor de desenvolvimento |
+| `pnpm build` | Build de produção (também roda o TypeScript) |
+| `pnpm start` | Serve o build standalone, como na imagem |
+| `pnpm test` | Vitest uma vez |
+| `pnpm test:watch` | Vitest em modo watch |
+| `pnpm lint` | ESLint |
+| `pnpm lint:fix` | ESLint corrigindo o que for automático |
+| `pnpm typecheck` | Gera os tipos do Next e roda `tsc --noEmit` |
+| `pnpm check` | Lint, typecheck, testes e build, em sequência |
 
 ## Testes (Vitest + jsdom)
 
@@ -31,7 +33,7 @@ testadas direto.
 ## Antes de abrir um PR
 
 ```bash
-npm run lint && npm run typecheck && npm test && npm run build
+pnpm check
 ```
 
 Também vale abrir a home em EN e PT, `/setup` e uma rota inexistente (404), em desktop e em ~390px, e testar

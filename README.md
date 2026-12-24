@@ -22,8 +22,9 @@ Site de página única com as experiências na Unect Jr. e na G4tech, os projeto
 
 ```bash
 cp .env.example .env
-npm install
-npm run dev
+corepack enable
+pnpm install
+pnpm dev
 ```
 
 O site abre em `http://localhost:3000`. Todas as variáveis do `.env` são opcionais: sem elas, as seções usam dados de exemplo e o formulário abre o app de e-mail.
