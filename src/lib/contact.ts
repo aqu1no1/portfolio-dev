@@ -46,7 +46,7 @@ export function parseContact(form: FormData): { input: ContactInput; errors: Con
 }
 
 export function contactSubject(input: ContactInput) {
-  return `[aquino.dev] ${topicSubject[input.topic]} — ${input.name}`;
+  return `[Aquino DEV] ${topicSubject[input.topic]} — ${input.name}`;
 }
 
 export function contactMailto(to: string, input: ContactInput) {
