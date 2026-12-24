@@ -1,4 +1,5 @@
 import type { Localized, Text } from "./content";
+import type { ImageAsset } from "./media";
 
 export type ProjectCover =
   | { type: "image"; src: string; width: number; height: number; alt: string }
@@ -17,5 +18,6 @@ export type Project = {
   bullets: Localized[];
   stack: string[];
   cover?: ProjectCover;
+  photos?: ImageAsset[];
   links: ProjectLink[];
 };

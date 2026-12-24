@@ -5,7 +5,8 @@ import { pinnedDescriptions } from "@/data/github";
 import type { GitHubStats } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowUpRightIcon, RepoIcon } from "@/components/ui/icons";
+import { ProfileLink } from "@/components/ui/ProfileLink";
+import { RepoIcon } from "@/components/ui/icons";
 import { SubmissionHeatmap, type HeatCell } from "@/components/problem-solving/SubmissionHeatmap";
 
 const OTHER_COLOR = "#5c5c5c";
@@ -34,22 +35,9 @@ export function GitHubPanel({ stats, cells }: GitHubPanelProps) {
         title={t.ghT}
         subtitle={t.ghS}
         aside={
-          <div className="flex flex-wrap items-center gap-3">
-            {stats.isSample && (
-              <span className="rounded-full border border-dashed border-line-strong px-2.5 py-[3px] font-mono text-[11px] text-muted">
-                {t.sample}
-              </span>
-            )}
-            <a
-              href={stats.profileUrl}
-              target="_blank"
-              rel="noopener"
-              className="btn btn-ghost inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line-strong px-[18px] text-sm text-ink"
-            >
-              @{stats.username}
-              <ArrowUpRightIcon />
-            </a>
-          </div>
+          <ProfileLink href={stats.profileUrl} isSample={stats.isSample}>
+            @{stats.username}
+          </ProfileLink>
         }
       />
 

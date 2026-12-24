@@ -1,9 +1,8 @@
 import "server-only";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { profile } from "@/data/profile";
+import { REVALIDATE_SECONDS, withSample } from "@/lib/with-sample";
 import { githubSample } from "@/data/github";
 
-export const GITHUB_REVALIDATE_SECONDS = 21600;
 const TOP_LANGUAGES = 4;
 
 export type GitHubLanguage = { name: string; color: string; percent: number };
@@ -156,7 +155,7 @@ async function fetchGitHub(username: string, token: string): Promise<GitHubStats
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({ query: QUERY, variables: { login: username } }),
-    next: { revalidate: GITHUB_REVALIDATE_SECONDS, tags: ["github"] },
+    next: { revalidate: REVALIDATE_SECONDS, tags: ["github"] },
   });
   if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
   return parseGitHub((await res.json()) as GitHubResponse, username);
@@ -166,14 +165,5 @@ export async function getGitHubStats(): Promise<GitHubStats> {
   const token = process.env.GITHUB_TOKEN;
   const username = profile.githubUsername;
   if (!token) return githubSample;
-
-  try {
-    return await fetchGitHub(username, token);
-  } catch (error) {
-    if (process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD || process.env.NODE_ENV === "development") {
-      console.warn(String(error), "→ using sample data");
-      return githubSample;
-    }
-    throw error;
-  }
+  return withSample(() => fetchGitHub(username, token), githubSample);
 }

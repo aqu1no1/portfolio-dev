@@ -17,10 +17,10 @@ src/
     sections/             uma seção da home por arquivo
     github/               GitHubPanel (cliente)
     problem-solving/      abas, LeetCode, beecrowd, heatmap
-    projects/             TccModal
+    projects/             ProjectModal, ProjectCover, ProjectLinks, StackTags, TccModal
     contact/              ContactForm
     not-found/            RequestLine (rota pedida)
-    ui/                   Section, SectionHeader, Reveal, Tag, TechIcon, BlackHole, Starfield, Dialog, Gallery, Lightbox, Marquee, icons
+    ui/                   Section, SectionHeader, Reveal, CareerPath, ProfileLink, Tag, TechIcon, BlackHole, Starfield, Dialog, Gallery, Lightbox, Marquee, icons
   content/                dictionary.ts (en/pt) e LanguageProvider
   data/                   todo o conteúdo exibido (projetos, stack, trajetória, setup, "agora"...)
   lib/                    github, leetcode, beecrowd, heatmap, contact (funções puras + fetch no servidor)
@@ -35,7 +35,7 @@ src/
 | Hero + terminal | `sections/Intro.tsx` | `profile.ts`, dicionário |
 | Unect Jr. | `sections/Unect.tsx` | `work.ts`, `events.ts` |
 | G4tech | `sections/G4tech.tsx` | `work.ts` |
-| Projetos | `sections/Projects.tsx` | `projects.ts` (`featured` = card grande) |
+| Projetos | `sections/Projects.tsx` | `projects.ts` (`featured` = card grande; todos abrem o `ProjectModal`) |
 | Do banco até a tela | `sections/Layers.tsx` | `layers.ts` |
 | Tecnologias + card do setup | `sections/Stack.tsx` | `stack.ts` |
 | Atividade no GitHub | `sections/GitHubActivity.tsx` → `github/GitHubPanel.tsx` | `lib/github.ts`, `data/github.ts` |

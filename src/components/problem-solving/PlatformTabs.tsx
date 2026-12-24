@@ -6,7 +6,7 @@ import { useLanguage } from "@/content/LanguageProvider";
 import type { LeetCodeStats as LeetCodeData } from "@/lib/leetcode";
 import type { BeecrowdStats as BeecrowdData } from "@/lib/beecrowd";
 import { headingClass } from "@/components/ui/SectionHeader";
-import { ArrowUpRightIcon } from "@/components/ui/icons";
+import { ProfileLink } from "@/components/ui/ProfileLink";
 import { LeetCodeStats } from "./LeetCodeStats";
 import { BeecrowdStats } from "./BeecrowdStats";
 import type { HeatCell } from "./SubmissionHeatmap";
@@ -43,22 +43,9 @@ export function PlatformTabs({ leetcode, beecrowd, cells }: {
             </Tabs.List>
           </Tabs.ListContainer>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {current.isSample && (
-            <span className="rounded-full border border-dashed border-line-strong px-2.5 py-[3px] font-mono text-[11px] text-muted">
-              {t.sample}
-            </span>
-          )}
-          <a
-            href={current.profileUrl}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-ghost inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line-strong px-[18px] text-sm"
-          >
-            {t.lcProfile}
-            <ArrowUpRightIcon />
-          </a>
-        </div>
+        <ProfileLink href={current.profileUrl} isSample={current.isSample}>
+          {t.lcProfile}
+        </ProfileLink>
       </div>
 
       <Tabs.Panel id="leetcode" className="p-0">
