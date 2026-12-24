@@ -38,6 +38,7 @@ O site abre em `http://localhost:3000`. Todas as variáveis do `.env` são opcio
 | [Configuração](docs/configuracao.md) | Ambiente, APIs e execução |
 | [Testes e comandos](docs/testes.md) | Testes, scripts e validações |
 | [CI e releases](docs/CI.md) | Automação, builds e versionamento |
+| [Deploy na VPS](docs/deploy.md) | Preparação do servidor, publicação e volta de versão |
 | [Telas e fluxos](docs/diagramas/telas-e-fluxos.md) | Navegação e jornadas principais |
 | [Conteúdo](docs/content.md) | Textos, dados e o que ainda falta preencher |
 

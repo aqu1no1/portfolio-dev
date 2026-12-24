@@ -7,8 +7,8 @@
     `pnpm-lock.yaml`.
   - `container-smoke`: gera a imagem do `Containerfile` e roda `scripts/smoke-test-image.sh`, que confere a
     home, `/setup`, a 404, o CSS e se o container roda sem root.
-- **Deploy:** Vercel, integrado ao GitHub. Cada push na `main` gera um deploy de produção e cada branch/PR
-  gera um *preview*.
+- **Deploy:** manual, para a VPS, pelo workflow `deploy.yml` (ver [Deploy na VPS](deploy.md)). A Vercel continua
+  ativa até o DNS apontar para a VPS.
 - **Cache de dados:** a home é estática com `revalidate` de 6 horas; GitHub e LeetCode são buscados de novo
   em segundo plano depois desse tempo, sem precisar de um novo deploy.
 
@@ -20,8 +20,8 @@
 
 ## Versionamento
 
-O site não publica releases nem tags; a versão em produção é o último commit da `main` publicado pela
-Vercel. O campo `version` do `package.json` não é usado.
+O site não publica releases nem tags; a versão em produção é o commit do último deploy, gravado na
+tag da imagem. O campo `version` do `package.json` não é usado.
 
 ## Imagem
 
@@ -33,7 +33,3 @@ ele, a home é gerada com os dados de exemplo.
 docker build -f Containerfile -t portfolio-dev:local .
 CONTAINER_ENGINE=docker sh scripts/smoke-test-image.sh portfolio-dev:local
 ```
-
-## Próximo passo
-
-Workflow de deploy para a VPS, reaproveitando esta CI e a mesma imagem.

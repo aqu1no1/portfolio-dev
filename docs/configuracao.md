@@ -58,5 +58,4 @@ pnpm start    # serve o build standalone, como na imagem
 
 ## Deploy
 
-Vercel com as configurações padrão do Next.js. Cadastre as variáveis acima em *Project → Settings →
-Environment Variables*.
+Ver [Deploy na VPS](deploy.md).
