@@ -23,7 +23,7 @@ src/
     ui/                   Section, SectionHeader, Reveal, CareerPath, ProfileLink, Tag, TechIcon, BlackHole, Starfield, Dialog, Gallery, Lightbox, Marquee, icons
   content/                dictionary.ts (en/pt) e LanguageProvider
   data/                   todo o conteúdo exibido (projetos, stack, trajetória, setup, "agora"...)
-  lib/                    github, leetcode, beecrowd, heatmap, contact (funções puras + fetch no servidor)
+  lib/                    github, leetcode, beecrowd, heatmap, contact, contact-limit, rate-limit (funções puras + fetch no servidor)
   types/                  tipos de conteúdo, projeto, mídia e variáveis de ambiente
 ```
 

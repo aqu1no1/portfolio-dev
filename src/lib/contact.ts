@@ -12,10 +12,12 @@ export type ContactResult =
   | { status: "idle" }
   | { status: "sent" }
   | { status: "invalid"; errors: ContactErrors; values: ContactInput }
+  | { status: "limited"; values: ContactInput }
   | { status: "unconfigured"; mailto: string }
   | { status: "error" };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const HONEYPOT_FIELD = "contact_extra";
 export const MESSAGE_MIN = 10;
 export const MESSAGE_MAX = 5000;
 

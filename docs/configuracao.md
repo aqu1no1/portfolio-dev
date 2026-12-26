@@ -23,6 +23,14 @@ Os tipos dessas variáveis estão em `src/types/env.d.ts`.
 > Se o seu shell já exporta um `GITHUB_TOKEN` (por exemplo, o do `gh`), o `next build` local vai usá-lo e
 > mostrar dados reais.
 
+## Proteção do formulário
+
+- 3 envios a cada 10 minutos por visitante e 30 a cada 24 horas no total (`src/lib/contact-limit.ts`).
+- Um campo invisível descarta robôs simples, com a mesma resposta de sucesso.
+- O visitante é identificado pelo cabeçalho `X-Real-IP`, que o proxy precisa enviar. Sem ele, todos dividem o
+  mesmo limite.
+- A contagem fica em memória: zera ao reiniciar e vale para uma única instância.
+
 ## Conteúdo
 
 Tudo o que aparece na página é editável sem mexer em componentes:

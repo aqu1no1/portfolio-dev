@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { useLanguage } from "@/content/LanguageProvider";
 import type { DictionaryKey } from "@/content/dictionary";
 import { sendContact } from "@/app/actions/contact";
-import { contactTopics, MESSAGE_MIN, type ContactResult, type ContactTopic } from "@/lib/contact";
+import { contactTopics, HONEYPOT_FIELD, MESSAGE_MIN, type ContactResult, type ContactTopic } from "@/lib/contact";
 import { SendIcon } from "@/components/ui/icons";
 
 const topicLabels: Record<ContactTopic, { en: string; pt: string }> = {
@@ -27,21 +27,27 @@ export function ContactForm() {
   const [topic, setTopic] = useState<ContactTopic>("job");
   const [state, action, pending] = useActionState<ContactResult, FormData>(sendContact, { status: "idle" });
   const errors = !pending && state.status === "invalid" ? state.errors : {};
-  const values = state.status === "invalid" ? state.values : undefined;
+  const values = "values" in state ? state.values : undefined;
+  const failed = state.status === "error" || state.status === "limited";
 
   useEffect(() => {
     if (state.status === "unconfigured") window.location.href = state.mailto;
   }, [state]);
 
-  const feedback =
-    state.status === "sent" ? t.formSent : state.status === "error" ? t.formError : state.status === "unconfigured" ? t.formMailto : null;
+  const messages: Partial<Record<ContactResult["status"], string>> = {
+    sent: t.formSent,
+    error: t.formError,
+    limited: t.formLimited,
+    unconfigured: t.formMailto,
+  };
+  const feedback = messages[state.status];
 
   return (
     <form
-      key={state.status === "invalid" ? JSON.stringify(values) : state.status}
+      key={values ? JSON.stringify(values) : state.status}
       action={action}
       noValidate
-      className="mt-6 flex w-full max-w-[705px] flex-col gap-5 rounded-[20px] border border-line-strong bg-surface p-8 text-left"
+      className="relative mt-6 flex w-full max-w-[705px] flex-col gap-5 rounded-[20px] border border-line-strong bg-surface p-8 text-left"
     >
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-3 p-0 font-mono text-xs text-muted">{t.formTopic}</legend>
@@ -66,6 +72,10 @@ export function ContactForm() {
         </div>
       </fieldset>
 
+      <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0">
+        <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-2 text-[13px] text-text">
           {t.formName}
@@ -85,7 +95,7 @@ export function ContactForm() {
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <span aria-live="polite" className={`text-xs ${state.status === "error" ? "text-[#f87171]" : feedback ? "text-live" : "text-faint"}`}>
+        <span aria-live="polite" className={`text-xs ${failed ? "text-[#f87171]" : feedback ? "text-live" : "text-faint"}`}>
           {feedback ?? t.formNote}
         </span>
         <button

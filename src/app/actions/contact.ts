@@ -1,15 +1,22 @@
 "use server";
 
+import { headers } from "next/headers";
 import { profile } from "@/data/profile";
-import { contactMailto, contactSubject, parseContact, type ContactResult } from "@/lib/contact";
+import { contactMailto, contactSubject, HONEYPOT_FIELD, parseContact, type ContactResult } from "@/lib/contact";
+import { allowContact } from "@/lib/contact-limit";
 
 export async function sendContact(_prev: ContactResult, form: FormData): Promise<ContactResult> {
+  if (form.get(HONEYPOT_FIELD)) return { status: "sent" };
+
   const { input, errors } = parseContact(form);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors, values: input };
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL || profile.email;
   if (!apiKey) return { status: "unconfigured", mailto: contactMailto(to, input) };
+
+  const visitor = (await headers()).get("x-real-ip") ?? "unknown";
+  if (!allowContact(visitor)) return { status: "limited", values: input };
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
