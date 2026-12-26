@@ -42,7 +42,7 @@ src/
 | Resolução de problemas | `sections/ProblemSolving.tsx` | `lib/leetcode.ts`, `lib/beecrowd.ts` |
 | Trajetória | `sections/Road.tsx` | `road.ts` |
 | Técnico em Mecatrônica + TCC | `sections/Mechatronics.tsx` | `mechatronics.ts` |
-| Agora | `sections/Now.tsx` | `now.ts` |
+| Agora | `sections/Now.tsx` | `now.ts`, `lib/building.ts` |
 | Recomendações (marquee) | `sections/Recommendations.tsx` | `recommendations.ts` |
 | Contato + formulário | `sections/Contact.tsx`, `contact/ContactForm.tsx` | `profile.ts`, `lib/contact.ts` |
 | Rodapé | `layout/Footer.tsx` | — |

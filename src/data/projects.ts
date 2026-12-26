@@ -34,7 +34,20 @@ export const projects: Project[] = [
       },
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "BullMQ", "n8n", "Docker"],
-    cover: { type: "logo", src: "/images/logos/unect.svg", width: 400, height: 400, alt: "Unect Jr. logo" },
+    cover: {
+      type: "chat",
+      avatar: "/images/logos/unect.svg",
+      sender: "Unect PR Assistant",
+      heading: { en: "New pending action", pt: "Nova pendência" },
+      lines: [
+        { en: "Repository: acme/repo", pt: "Repositório: acme/repo" },
+        { en: "PR: #7", pt: "PR: #7" },
+        { en: "Pending: review", pt: "Pendência: Review pendente" },
+        { en: "Open for: 5 hours", pt: "Em aberto há: 5 horas" },
+      ],
+      action: { en: "Open on GitHub", pt: "Abrir no GitHub" },
+      time: "14:00",
+    },
     links: [{ label: viewCode, href: "https://github.com/aqu1no1/unect-pr-assistant" }],
   },
   {
@@ -66,7 +79,11 @@ export const projects: Project[] = [
       },
     ],
     stack: ["TypeScript", "NestJS", "PostgreSQL", "TypeORM", "React", "React Native", "Expo", "TanStack Query"],
-    cover: { type: "logo", src: "/images/logos/converter-logo-dark.svg", width: 332, height: 92, alt: "Converter logo" },
+    cover: {
+      type: "devices",
+      web: { src: "/images/converter/web-home.jpg", width: 900, height: 563, alt: "Converter website home page" },
+      app: { src: "/images/converter/app-home.jpg", width: 390, height: 844, alt: "Converter mobile app, home screen" },
+    },
     photos: [
       { src: "/images/converter/web-home.jpg", width: 900, height: 563, alt: "Converter website home page" },
       { src: "/images/converter/web-converter.jpg", width: 900, height: 563, alt: "Converter website, conversion page" },
@@ -102,9 +119,22 @@ export const projects: Project[] = [
         en: "Rate limit per IP, Swagger documentation and integration and E2E tests with Vitest.",
         pt: "Limite de requisições por IP, documentação com Swagger e testes de integração e E2E com Vitest.",
       },
+      {
+        en: "The screens shown are my design prototype for the front end; the finished part is the API.",
+        pt: "As telas mostradas são o protótipo de design que fiz para o front-end; a parte finalizada é a API.",
+      },
     ],
     stack: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Docker", "Swagger", "Vitest"],
-    cover: { type: "logo", src: "/images/logos/url-shortener.svg", width: 512, height: 512, alt: "URL Shortener icon" },
+    cover: {
+      type: "devices",
+      web: { src: "/images/url-shortener/home.jpg", width: 1280, height: 800, alt: "URL Shortener design, home page" },
+    },
+    photos: [
+      { src: "/images/url-shortener/home.jpg", width: 1280, height: 800, alt: "URL Shortener design, home page" },
+      { src: "/images/url-shortener/shorten.jpg", width: 1280, height: 800, alt: "URL Shortener design, shorten a link" },
+      { src: "/images/url-shortener/details.jpg", width: 1280, height: 800, alt: "URL Shortener design, link details" },
+      { src: "/images/url-shortener/stats.jpg", width: 1280, height: 800, alt: "URL Shortener design, access statistics" },
+    ],
     links: [{ label: viewCode, href: "https://github.com/aqu1no1/nest-url-shortener" }],
   },
   {
@@ -138,17 +168,21 @@ export const projects: Project[] = [
     stack: ["C", "mikroC", "PIC18F4550", "Bluetooth", "Autodesk Inventor"],
     cover: {
       type: "image",
-      src: "/images/hovercraft/team-1.jpg",
-      width: 1200,
-      height: 900,
-      alt: "Team with the finished hovercraft",
+      src: "/images/hovercraft/animated.svg",
+      width: 1400,
+      height: 530,
+      alt: "Animated illustration of the hovercraft, with both fans spinning",
     },
-    photos: tcc.photos,
+    photos: tcc.photos.slice(0, 1),
+    document: {
+      src: "/docs/tcc-hovercraft.pdf",
+      title: { en: "Final paper (in Portuguese)", pt: "Documento do TCC" },
+    },
     links: [
       { label: viewCode, href: "https://github.com/aqu1no1/hovercraft-etec" },
       {
         label: { en: "Final paper (PDF)", pt: "Trabalho (PDF)" },
-        href: "https://github.com/aqu1no1/hovercraft-etec/blob/main/docs/TCC_Hovercraft.pdf",
+        href: "/docs/tcc-hovercraft.pdf",
       },
     ],
   },

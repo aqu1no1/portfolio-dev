@@ -3,8 +3,15 @@ import { now, nowUpdatedAt } from "@/data/now";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { AnimatedIcon } from "@/components/ui/AnimatedIcon";
+import { getBuilding } from "@/lib/building";
 
-export function Now() {
+export async function Now() {
+  const building = await getBuilding();
+  const cards = now
+    .map((card) => (card.icon === "building" ? { ...card, items: building } : card))
+    .filter((card) => card.items.length > 0);
+
   return (
     <Section id="now">
       <SectionHeader
@@ -18,11 +25,11 @@ export function Now() {
         }
       />
       <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
-        {now.map((card) => (
+        {cards.map((card) => (
           <div key={card.label.en} className="lift flex flex-col gap-5 rounded-2xl border border-line-strong bg-surface p-[22px]">
             <div className="flex items-center gap-3">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-badge font-mono text-sm text-accent">
-                {card.icon}
+              <span className="flex size-8 items-center justify-center rounded-lg bg-badge text-accent">
+                <AnimatedIcon name={card.icon} />
               </span>
               <span className="font-mono text-[13px] text-body">
                 <L value={card.label} />
@@ -32,7 +39,13 @@ export function Now() {
               {card.items.map((item, i) => (
                 <div key={i} className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-medium text-ink">
-                    <L value={item.title} />
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noopener" className="break-words text-inherit hover:text-accent">
+                        <L value={item.title} />
+                      </a>
+                    ) : (
+                      <L value={item.title} />
+                    )}
                   </span>
                   <span className="text-xs text-muted">
                     <L value={item.note} />

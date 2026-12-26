@@ -144,6 +144,36 @@
   }
 }
 
+@keyframes icon-float {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes icon-sway {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes icon-shift {
+  50% {
+    transform: translateX(var(--icon-shift));
+  }
+}
+@keyframes icon-page {
+  0%,
+  30% {
+    transform: scaleX(1);
+  }
+  80%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
@@ -230,6 +260,41 @@ body {
 }
 .btn-ghost:hover {
   border-color: var(--color-muted);
+}
+
+.animated-icon * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.icon-cap {
+  animation: icon-float 3s ease-in-out infinite;
+}
+.animated-icon .icon-tassel {
+  transform-origin: top;
+  animation: icon-sway 2s ease-in-out infinite;
+}
+.icon-bracket-left {
+  --icon-shift: -2px;
+  animation: icon-shift 2s ease-in-out infinite;
+}
+.icon-bracket-right {
+  --icon-shift: 2px;
+  animation: icon-shift 2s ease-in-out infinite;
+}
+.icon-slash {
+  animation: icon-sway 2s ease-in-out infinite;
+}
+.animated-icon .icon-page {
+  transform-origin: left;
+  animation: icon-page 3.5s ease-in-out infinite;
+}
+.icon-arrow {
+  --icon-shift: 3px;
+  animation: icon-shift 1.4s ease-in-out infinite;
+}
+.icon-prompt {
+  --icon-shift: 1.5px;
+  animation: icon-shift 2.2s ease-in-out infinite;
 }
 
 .marquee-wrap:hover .marquee-track,

@@ -9,6 +9,7 @@ import { Gallery } from "@/components/ui/Gallery";
 import { ProjectCover } from "./ProjectCover";
 import { ProjectLinks } from "./ProjectLinks";
 import { StackTags } from "./StackTags";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
 
 /** Props do componente ProjectModal. */
 type ProjectModalProps = {
@@ -80,6 +81,27 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
           </div>
         </div>
       </div>
+      {project.document && (
+        <div className="flex flex-col gap-3 border-t border-line p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-xs text-muted">{l(project.document.title)}</span>
+            <a
+              href={project.document.src}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent"
+            >
+              {t.readPdf}
+              <ArrowUpRightIcon />
+            </a>
+          </div>
+          <iframe
+            src={`${project.document.src}#view=FitH`}
+            title={l(project.document.title)}
+            className="hidden h-[75dvh] w-full rounded-[14px] border border-line bg-bg md:block"
+          />
+        </div>
+      )}
     </Dialog>
   );
 }
