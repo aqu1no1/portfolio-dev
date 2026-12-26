@@ -110,7 +110,7 @@ export function Intro() {
               {",\n  "}
               <Key>studying</Key>: <Str><T k="termStudying" /></Str>
               {",\n  "}
-              <Key>semester</Key>: <span className="text-[#4ade80]">6</span>
+              <Key>semester</Key>: <span className="text-[#4ade80]">7</span>
               {",\n  "}
               <Key>work</Key>: [<Str>G4tech</Str>, <Str>Unect Jr.</Str>]
               {",\n  "}

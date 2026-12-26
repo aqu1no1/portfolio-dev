@@ -13,6 +13,7 @@ import { Mechatronics } from "@/components/sections/Mechatronics";
 import { Now } from "@/components/sections/Now";
 import { Recommendations } from "@/components/sections/Recommendations";
 import { Contact } from "@/components/sections/Contact";
+import { showProblemSolving } from "@/data/profile";
 
 export const revalidate = 21600;
 
@@ -28,7 +29,7 @@ export default function Home() {
         <Layers />
         <Stack />
         <GitHubActivity />
-        <ProblemSolving />
+        {showProblemSolving && <ProblemSolving />}
         <Road />
         <Mechatronics />
         <Now />

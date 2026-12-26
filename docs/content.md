@@ -53,13 +53,16 @@ languages and pinned repositories — from the GitHub GraphQL API (`GITHUB_TOKEN
 
 ## Now
 
-Studying · building · reading · next up (`src/data/now.ts`), with an "updated" date.
+Studying · building · reading · next up (`src/data/now.ts`), with an "updated" date. "Building" lists up to
+three public repositories pushed to in the last 30 days (`src/lib/building.ts`); with none, the card is hidden.
 
 ## Setup page
 
 Machines (Lenovo LOQ 15IRX9, desktop PC), editors, systems, terminal, tools and AI (`src/data/setup.ts`).
 
 ## Problem solving
+
+Hidden (section and menu link) while both `leetcodeUsername` and `beecrowdId` are `null` in `src/data/profile.ts`.
 
 - LeetCode: profile `https://leetcode.com/u/[username]/` — solved by difficulty, ranking, acceptance,
   max streak, main language, submission heatmap (last year), top topics. Fetched from the GraphQL API.
@@ -97,15 +100,12 @@ Machines (Lenovo LOQ 15IRX9, desktop PC), editors, systems, terminal, tools and 
 
 ## Recommendations
 
-Infinite marquee. Each card: "approved" badge, context tag, comment, trait tags, initials/photo, name,
-role · company. All placeholders — collect real ones (LinkedIn recommendations) and ask permission.
+Grid with up to three cards, infinite marquee from four on. Each card: "approved" badge, context tag, comment, trait tags, initials/photo, name,
+role · company. Only real ones are listed — collect more (LinkedIn recommendations) and ask permission.
 
 | Context | Name | Role | Traits |
 | --- | --- | --- | --- |
-| work · G4tech | `[Name]` | `[Role] · G4tech` | `[proactive] [team player] [full stack]` |
-| work · Unect Jr. | `[Name]` | `[Role] · Unect Jr.` | `[problem solver] [backend] [reliable]` |
-| university · UTFPR | `[Name]` | `[Classmate] · UTFPR` | `[collaborative] [curious] [dedicated]` |
-| university · TEDI | `[Name]` | `[Professor / project lead] · UTFPR` | `[documentation] [ownership] [growth]` |
+| work · G4tech | Guilherme Andriotti | Junior Developer · G4tech | fast learner, always evolving, team player |
 
 ## Missing content
 
@@ -113,11 +113,10 @@ role · company. All placeholders — collect real ones (LinkedIn recommendation
 - [ ] English level in the hero terminal (`termLanguages` in the dictionary)
 - [ ] G4tech promotion date (`g4tech.career` in `src/data/work.ts`)
 - [ ] TEDI description and repo link (`src/data/projects.ts`)
-- [ ] "Now" cards: current subject, topic and source, book and author (`src/data/now.ts`)
 - [ ] LeetCode username (`leetcodeUsername`); beecrowd profile ID (`beecrowdId`) and numbers (`src/data/beecrowd.json`)
 - [ ] `GITHUB_TOKEN` on Vercel so the GitHub section shows real data
 - [ ] `RESEND_API_KEY` (and a verified sender in `CONTACT_FROM_EMAIL`) so the form sends e-mails
-- [ ] Real recommendations
+- [ ] More recommendations
 - [ ] 404 easter egg GIF (`[Chrollo GIF]` placeholder in `src/app/not-found.tsx`)
 - [ ] Link of the "Transparent One Dark" Zed theme (`src/data/setup.ts`, now pointing to the Zed extensions page)
 - [ ] Review the PT translations written during the build for strings that were English-only in the design
