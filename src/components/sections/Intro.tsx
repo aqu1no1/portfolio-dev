@@ -84,16 +84,16 @@ export function Intro() {
             <span>
               {prompt} whoami
             </span>
-            <div className="flex items-center gap-3.5">
-              <div className="relative flex size-[66px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line-strong bg-surface text-[10px] text-faint">
+            <div className="flex items-center gap-5">
+              <div className="relative flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface text-[10px] text-faint">
                 {profile.photo ? (
-                  <Image src={profile.photo} alt={profile.name} fill sizes="66px" priority className="object-cover" />
+                  <Image src={profile.photo} alt={profile.name} fill sizes="120px" priority className="object-cover" />
                 ) : (
                   <T k="photoPh" />
                 )}
               </div>
               <div className="flex flex-col">
-                <span>{profile.name}</span>
+                <span className="text-[17px] font-semibold text-ink">{profile.name}</span>
                 <span className="text-muted">
                   <T k="termRole" />
                 </span>

@@ -7,6 +7,7 @@ import { unect } from "@/data/work";
 import { events } from "@/data/events";
 import { Section } from "@/components/ui/Section";
 import { headingClass } from "@/components/ui/SectionHeader";
+import { CareerPath } from "@/components/ui/CareerPath";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
 import { Lightbox } from "@/components/ui/Lightbox";
@@ -37,15 +38,17 @@ export function Unect() {
             ))}
           </div>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {unect.whatIDo.map((card) => (
-            <div key={card.path} className="lift flex flex-col gap-2 rounded-2xl border border-line bg-surface p-[22px]">
-              <span className="font-mono text-xs text-accent">{card.path}</span>
-              <span className="font-semibold text-ink">{l(card.title)}</span>
-              <span className="text-sm text-muted">{l(card.description)}</span>
-            </div>
-          ))}
-        </div>
+        <CareerPath steps={unect.career} />
+      </Reveal>
+
+      <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {unect.whatIDo.map((card) => (
+          <div key={card.path} className="lift flex flex-col gap-2 rounded-2xl border border-line bg-surface p-[22px]">
+            <span className="font-mono text-xs text-accent">{card.path}</span>
+            <span className="font-semibold text-ink">{l(card.title)}</span>
+            <span className="text-sm text-muted">{l(card.description)}</span>
+          </div>
+        ))}
       </Reveal>
 
       <Reveal className="flex flex-col gap-5 pt-4">
@@ -59,19 +62,15 @@ export function Unect() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-3.5">
           {events.map((event, i) => (
             <button
-              key={i}
+              key={event.photo.src}
               type="button"
               onClick={() => setPhotoIndex(i)}
               aria-label={`${t.enlarge}: ${l(event.title)}`}
               className="lift flex cursor-pointer flex-col overflow-hidden rounded-[14px] border border-line bg-surface p-0 text-left"
             >
               <div className="h-[220px] w-full overflow-hidden">
-                <div className="shot relative flex h-full items-center justify-center bg-surface-2 font-mono text-xs text-faint">
-                  {event.photo ? (
-                    <Image src={event.photo.src} alt={event.photo.alt} fill sizes="(max-width: 760px) 100vw, 360px" className="object-cover" />
-                  ) : (
-                    t.photoPh
-                  )}
+                <div className="shot relative h-full bg-surface-2">
+                  <Image src={event.photo.src} alt={event.photo.alt} fill sizes="(max-width: 760px) 100vw, 360px" className="object-cover" />
                 </div>
               </div>
               <div className="flex flex-col gap-0.5 px-4 py-3.5">
@@ -92,11 +91,7 @@ export function Unect() {
         title={current && l(current.title)}
         caption={current && `${l(current.date)} · ${l(current.caption)}`}
       >
-        {current?.photo ? (
-          <Image src={current.photo.src} alt={current.photo.alt} fill sizes="920px" className="object-contain" />
-        ) : (
-          t.photoPh
-        )}
+        {current && <Image src={current.photo.src} alt={current.photo.alt} fill sizes="920px" className="object-contain" />}
       </Lightbox>
     </Section>
   );

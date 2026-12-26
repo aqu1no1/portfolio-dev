@@ -64,8 +64,8 @@ export const road: RoadStop[] = [
     label: { en: "Now", pt: "Agora" },
     title: { en: "6th semester · now", pt: "6º período · agora" },
     description: {
-      en: "Building the Currency Converter API, contributing to TEDI and growing as a full stack developer.",
-      pt: "Construindo a Currency Converter API, contribuindo no TEDI e crescendo como desenvolvedor full stack.",
+      en: "Finished the Currency Converter, building the Unect PR Assistant, contributing to TEDI and growing as a full stack developer.",
+      pt: "Finalizei o Currency Converter e estou construindo o Unect PR Assistant, contribuindo no TEDI e crescendo como desenvolvedor full stack.",
     },
     y: 40,
   },

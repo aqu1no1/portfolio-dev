@@ -4,7 +4,7 @@ export type NowItem = { title: Text; note: Text };
 
 export type NowCard = { icon: string; label: Localized; items: NowItem[] };
 
-export const nowUpdatedAt: Localized = { en: "Oct 2026", pt: "out 2026" };
+export const nowUpdatedAt: Localized = { en: "Dec 2026", pt: "dez 2026" };
 
 export const now: NowCard[] = [
   {
@@ -25,7 +25,7 @@ export const now: NowCard[] = [
     icon: "⌘",
     label: { en: "building", pt: "construindo" },
     items: [
-      { title: "Currency Converter API", note: { en: "NestJS · scheduled rate sync", pt: "NestJS · sync agendado de cotações" } },
+      { title: "Unect PR Assistant", note: "NestJS · BullMQ · GitHub App" },
       { title: { en: "This portfolio", pt: "Este portfólio" }, note: "Next.js · HeroUI" },
     ],
   },
@@ -39,8 +39,8 @@ export const now: NowCard[] = [
     label: { en: "next up", pt: "próximo passo" },
     items: [
       {
-        title: { en: "[Next goal: e.g. AWS certification]", pt: "[Próxima meta: ex. certificação AWS]" },
-        note: { en: "[when]", pt: "[quando]" },
+        title: { en: "Development Manager", pt: "Gerente de Desenvolvimento" },
+        note: "Unect Jr. · 2027.1",
       },
     ],
   },

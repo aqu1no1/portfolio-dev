@@ -17,7 +17,7 @@ structured content (projects, road, stack, work, etc.) is described per section.
 ## Intro
 
 - "Hi, I'm / Maurício Aquino." + lead line + story (`story` in the dictionary), buttons "See my work" / "Get in touch"
-- Terminal card: `whoami` (photo `[photo]`, name, role) and `cat about.json` (from, now, studying, semester,
+- Terminal card: `whoami` (photo `me.jpg`, name, role) and `cat about.json` (from, now, studying, semester,
   work, stack, languages — English level is `[level]`)
 
 ## Order of the home
@@ -43,7 +43,7 @@ At university (Java, C, C++) · Studying (.NET, Angular). Then the "Curious abou
 
 ## Projects
 
-Two featured cards (Currency Converter API, Hovercraft) and a list (TEDI, Clinic platform, Personal
+Four featured cards (Unect PR Assistant, Currency Converter, URL Shortener, Hovercraft) and a list (TEDI, Clinic platform, Personal
 portfolio). All text, bullets, tags and links are in `src/data/projects.ts`.
 
 ## GitHub activity
@@ -73,8 +73,9 @@ Machines (Lenovo LOQ 15IRX9, desktop PC), editors, systems, terminal, tools and 
 - Role: see `uRole` · Sep 2025 — present · part-time · hybrid · logo `unect.svg`
 - Description: see `uDesc`
 - Tags: NestJS, TypeScript, JavaScript, PostgreSQL, Docker, Jest
+- Career path: Sep 2025 Backend Developer → 2027.1 Development Manager (next)
 - What I do: `/api` API development · `/rules` Business rules · `/db` Database · `/team` Advising the team
-- Events gallery (6 items, lightbox): `[event name]`, `[month YEAR]`, `[caption]`, `[photo]`
+- Events gallery (5 photos, lightbox): Londrina Júnior 2026.2 (2) and Idealize 2026.2, the junior enterprise awards event (3)
 
 ## G4tech
 
@@ -108,12 +109,11 @@ role · company. All placeholders — collect real ones (LinkedIn recommendation
 
 ## Missing content
 
-- [ ] Photo (`me.jpg`, shown in the hero terminal) and résumé PDF (then set `photo` / `resume` in `src/data/profile.ts`)
+- [ ] Résumé PDF (then set `resume` in `src/data/profile.ts`)
 - [ ] English level in the hero terminal (`termLanguages` in the dictionary)
-- [ ] G4tech promotion date (`promotedOn` in `src/data/work.ts`)
+- [ ] G4tech promotion date (`g4tech.career` in `src/data/work.ts`)
 - [ ] TEDI description and repo link (`src/data/projects.ts`)
-- [ ] Unect event photos with names and dates (`src/data/events.ts`)
-- [ ] "Now" cards: current subject, topic and source, book and author, next goal (`src/data/now.ts`)
+- [ ] "Now" cards: current subject, topic and source, book and author (`src/data/now.ts`)
 - [ ] LeetCode username (`leetcodeUsername`); beecrowd profile ID (`beecrowdId`) and numbers (`src/data/beecrowd.json`)
 - [ ] `GITHUB_TOKEN` on Vercel so the GitHub section shows real data
 - [ ] `RESEND_API_KEY` (and a verified sender in `CONTACT_FROM_EMAIL`) so the form sends e-mails

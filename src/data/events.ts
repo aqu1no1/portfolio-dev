@@ -5,14 +5,40 @@ export type UnectEvent = {
   title: Text;
   date: Text;
   caption: Text;
-  photo: ImageAsset | null;
+  photo: ImageAsset;
+};
+
+const londrinaJunior = {
+  title: "Londrina Júnior",
+  date: "2026.2",
+  caption: { en: "Unect Jr. at the Londrina Júnior event", pt: "Unect Jr. no evento Londrina Júnior" },
+};
+
+const idealize = {
+  title: "Idealize",
+  date: "2026.2",
+  caption: { en: "Junior enterprise awards event", pt: "Evento de premiação de empresas juniores" },
 };
 
 export const events: UnectEvent[] = [
-  { title: "[Event name]", date: "[Month YEAR]", caption: "[What happened and your part in it]", photo: null },
-  { title: "[Hackathon / workshop]", date: "[Month YEAR]", caption: "[Caption]", photo: null },
-  { title: "[Team meetup]", date: "[Month YEAR]", caption: "[Caption]", photo: null },
-  { title: "[Talk or presentation]", date: "[Month YEAR]", caption: "[Caption]", photo: null },
-  { title: "[Junior enterprise event]", date: "[Month YEAR]", caption: "[Caption]", photo: null },
-  { title: "[Client delivery]", date: "[Month YEAR]", caption: "[Caption]", photo: null },
+  {
+    ...londrinaJunior,
+    photo: { src: "/images/unect-events/londrina-junior-2026-2-team.jpg", width: 1600, height: 1066, alt: "Unect Jr. team outdoors holding the company flag" },
+  },
+  {
+    ...londrinaJunior,
+    photo: { src: "/images/unect-events/londrina-junior-2026-2-stage.jpg", width: 1600, height: 1066, alt: "Unect Jr. team on stage with the company flag" },
+  },
+  {
+    ...idealize,
+    photo: { src: "/images/unect-events/idealize-2026-2-team.jpg", width: 1600, height: 1200, alt: "Unect Jr. members lined up at the awards event" },
+  },
+  {
+    ...idealize,
+    photo: { src: "/images/unect-events/idealize-2026-2-group.jpg", width: 1600, height: 1200, alt: "Five Unect Jr. members at the awards event" },
+  },
+  {
+    ...idealize,
+    photo: { src: "/images/unect-events/idealize-2026-2-mirror.jpg", width: 1200, height: 1600, alt: "Unect Jr. members in a mirror selfie at the awards event" },
+  },
 ];

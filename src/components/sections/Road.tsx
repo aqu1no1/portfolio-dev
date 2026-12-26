@@ -117,22 +117,20 @@ export function Road() {
           <span className="text-[15px] text-body">{l(stop.description)}</span>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            aria-label={t.roadPrev}
-            onClick={() => setIndex((i) => (i - 1 + road.length) % road.length)}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-sm text-text hover:border-accent"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            aria-label={t.roadNext}
-            onClick={() => setIndex((i) => (i + 1) % road.length)}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-sm text-text hover:border-accent"
-          >
-            →
-          </button>
+          {[
+            { label: t.roadPrev, step: -1, arrow: "←" },
+            { label: t.roadNext, step: 1, arrow: "→" },
+          ].map(({ label, step, arrow }) => (
+            <button
+              key={step}
+              type="button"
+              aria-label={label}
+              onClick={() => setIndex((i) => (i + step + road.length) % road.length)}
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-sm text-text hover:border-accent"
+            >
+              {arrow}
+            </button>
+          ))}
         </div>
       </Reveal>
     </Section>

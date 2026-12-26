@@ -1,9 +1,7 @@
 import "server-only";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { profile } from "@/data/profile";
+import { REVALIDATE_SECONDS, withSample } from "@/lib/with-sample";
 import { leetcodeSample } from "@/data/leetcode-sample";
-
-export const LEETCODE_REVALIDATE_SECONDS = 21600;
 
 export type Difficulty = "Easy" | "Medium" | "Hard";
 
@@ -117,7 +115,7 @@ async function fetchLeetCode(username: string): Promise<LeetCodeStats> {
       Referer: `https://leetcode.com/u/${username}/`,
     },
     body: JSON.stringify({ query: QUERY, variables: { username } }),
-    next: { revalidate: LEETCODE_REVALIDATE_SECONDS, tags: ["leetcode"] },
+    next: { revalidate: REVALIDATE_SECONDS, tags: ["leetcode"] },
   });
   if (!res.ok) throw new Error(`LeetCode: HTTP ${res.status}`);
   return parseLeetCode((await res.json()) as LeetCodeResponse, username);
@@ -126,14 +124,5 @@ async function fetchLeetCode(username: string): Promise<LeetCodeStats> {
 export async function getLeetCodeStats(): Promise<LeetCodeStats> {
   const username = profile.leetcodeUsername;
   if (!username) return leetcodeSample;
-
-  try {
-    return await fetchLeetCode(username);
-  } catch (error) {
-    if (process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD || process.env.NODE_ENV === "development") {
-      console.warn(String(error), "→ using sample data");
-      return leetcodeSample;
-    }
-    throw error;
-  }
+  return withSample(() => fetchLeetCode(username), leetcodeSample);
 }

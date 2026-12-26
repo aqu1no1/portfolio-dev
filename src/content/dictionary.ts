@@ -41,14 +41,9 @@ const en = {
   prevPhoto: "Previous photo",
   nextPhoto: "Next photo",
   careerPath: "career path",
-  promoted: "promoted",
-  sep25: "Sep 2025",
-  gIntern: "Software Development Intern",
-  gInternD: "Started on web and mobile features.",
-  monthYear: "Month YEAR",
-  gJrD: "Owning features across front end, mobile and backend.",
 
   projT: "Projects",
+  projOpen: "View details",
   projS: "What I've built and what I'm building now.",
   viewCode: "View code",
 
@@ -221,14 +216,9 @@ const pt: Dictionary = {
   prevPhoto: "Foto anterior",
   nextPhoto: "Próxima foto",
   careerPath: "trajetória",
-  promoted: "promovido",
-  sep25: "set 2025",
-  gIntern: "Estagiário em Desenvolvimento de Software",
-  gInternD: "Comecei em funcionalidades web e mobile.",
-  monthYear: "mês ANO",
-  gJrD: "Responsável por funcionalidades no front-end, mobile e back-end.",
 
   projT: "Projetos",
+  projOpen: "Ver detalhes",
   projS: "O que já construí e o que estou construindo agora.",
   viewCode: "Ver código",
 

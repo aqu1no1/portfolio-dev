@@ -1,37 +1,111 @@
+import { tcc } from "@/data/mechatronics";
 import type { Project } from "@/types/project";
 
 const viewCode = { en: "View code", pt: "Ver código" };
 
 export const projects: Project[] = [
   {
-    id: "currency-converter-api",
-    name: "Currency Converter API",
+    id: "unect-pr-assistant",
+    name: "Unect PR Assistant",
     featured: true,
     badge: { en: "In progress", pt: "Em andamento" },
     live: true,
-    role: "Solo · backend",
+    role: { en: "Internal tool for Unect Jr. · backend", pt: "Sistema interno para a Unect Jr. · back-end" },
     description: {
-      en: "REST API that converts amounts between currencies, with exchange rates kept up to date in PostgreSQL.",
-      pt: "API REST de conversão de moedas, com as cotações sempre atualizadas no PostgreSQL.",
+      en: "Tracks pull requests, works out who has to act for each one to move forward and lets that person know on Telegram.",
+      pt: "Acompanha Pull Requests, identifica quem precisa agir para cada um avançar e avisa essa pessoa pelo Telegram.",
     },
     bullets: [
       {
-        en: "NestJS with TypeORM migrations and validation with class-validator and Zod.",
-        pt: "NestJS com migrations do TypeORM e validação com class-validator e Zod.",
+        en: "Read-only GitHub App: secure, idempotent webhooks, plus a periodic sync that fixes whatever they miss.",
+        pt: "GitHub App somente leitura: webhooks seguros e idempotentes, mais uma sincronização periódica que corrige o que faltar.",
       },
       {
-        en: "A scheduled job (@nestjs/schedule) fetches rates from an external provider, with axios-retry.",
-        pt: "Uma tarefa agendada (@nestjs/schedule) busca as cotações num provedor externo, com axios-retry.",
+        en: "Redis and BullMQ queues process events and send alerts through n8n, without repeating the same one.",
+        pt: "Filas com Redis e BullMQ processam os eventos e enviam os avisos pelo n8n, sem repetir o mesmo aviso.",
       },
       {
-        en: "Rates are stored in the database, so the API keeps answering if the provider goes down.",
-        pt: "As cotações ficam salvas no banco, então a API continua respondendo se o provedor cair.",
+        en: "Access by role and by project: each person only sees the projects they belong to.",
+        pt: "Acesso por papel e por projeto: cada pessoa só vê os projetos de que participa.",
       },
-      { en: "Swagger documentation and tests with Vitest.", pt: "Documentação com Swagger e testes com Vitest." },
+      {
+        en: "Health checks, metrics and tests with Vitest. The MVP is in its final stage, before the pilot.",
+        pt: "Health checks, métricas e testes com Vitest. O MVP está na etapa final, antes do piloto.",
+      },
     ],
-    stack: ["NestJS", "TypeScript", "TypeORM", "PostgreSQL", "Zod", "Swagger", "Vitest"],
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "BullMQ", "n8n", "Docker"],
+    cover: { type: "logo", src: "/images/logos/unect.svg", width: 400, height: 400, alt: "Unect Jr. logo" },
+    links: [{ label: viewCode, href: "https://github.com/aqu1no1/unect-pr-assistant" }],
+  },
+  {
+    id: "currency-converter",
+    name: "Currency Converter",
+    featured: true,
+    badge: { en: "Finished", pt: "Finalizado" },
+    role: "Solo · full stack",
+    description: {
+      en: "Currency conversion platform with daily exchange rates since 2000: a REST API, a website and a mobile app.",
+      pt: "Plataforma de conversão de moedas com cotações diárias desde 2000: API REST, site e app mobile.",
+    },
+    bullets: [
+      {
+        en: "API: a daily job syncs rates from Frankfurter into PostgreSQL. Requests always read from the database, never from the provider.",
+        pt: "API: uma tarefa diária sincroniza as cotações da Frankfurter no PostgreSQL. As requisições sempre leem do banco, nunca do provedor.",
+      },
+      {
+        en: "Web: converter, daily rates and history charts, with the page state kept in the URL.",
+        pt: "Web: conversor, cotações do dia e gráficos de histórico, com o estado da página na URL.",
+      },
+      {
+        en: "App: React Native with Expo, still showing the latest rates when offline.",
+        pt: "App: React Native com Expo, que continua mostrando as últimas cotações sem internet.",
+      },
+      {
+        en: "Ten currencies, in Portuguese, English and Spanish, with light and dark themes.",
+        pt: "Dez moedas, em português, inglês e espanhol, com temas claro e escuro.",
+      },
+    ],
+    stack: ["TypeScript", "NestJS", "PostgreSQL", "TypeORM", "React", "React Native", "Expo", "TanStack Query"],
     cover: { type: "logo", src: "/images/logos/converter-logo-dark.svg", width: 332, height: 92, alt: "Converter logo" },
-    links: [{ label: viewCode, href: "https://github.com/aqu1no1/currency-converter-api" }],
+    photos: [
+      { src: "/images/converter/web-home.jpg", width: 900, height: 563, alt: "Converter website home page" },
+      { src: "/images/converter/web-converter.jpg", width: 900, height: 563, alt: "Converter website, conversion page" },
+      { src: "/images/converter/app-home.jpg", width: 390, height: 844, alt: "Converter mobile app, home screen" },
+      { src: "/images/converter/app-converter.jpg", width: 390, height: 844, alt: "Converter mobile app, conversion screen" },
+    ],
+    links: [
+      { label: "API", href: "https://github.com/aqu1no1/currency-converter-api" },
+      { label: "Web", href: "https://github.com/aqu1no1/currency-converter-web" },
+      { label: "App", href: "https://github.com/aqu1no1/currency-converter-app" },
+    ],
+  },
+  {
+    id: "url-shortener",
+    name: "URL Shortener",
+    featured: true,
+    badge: { en: "Finished", pt: "Finalizado" },
+    role: { en: "Solo · backend", pt: "Solo · back-end" },
+    description: {
+      en: "REST API that turns long URLs into short codes and counts how many times each one is accessed.",
+      pt: "API REST que encurta URLs longas em códigos curtos e conta quantas vezes cada um é acessado.",
+    },
+    bullets: [
+      {
+        en: "Random 6-character codes, with collision handling and access statistics.",
+        pt: "Códigos aleatórios de 6 caracteres, com tratamento de colisão e estatísticas de acesso.",
+      },
+      {
+        en: "Consistent responses and Problem Details (RFC 9457) errors, in Portuguese and English.",
+        pt: "Respostas padronizadas e erros em Problem Details (RFC 9457), em português e inglês.",
+      },
+      {
+        en: "Rate limit per IP, Swagger documentation and integration and E2E tests with Vitest.",
+        pt: "Limite de requisições por IP, documentação com Swagger e testes de integração e E2E com Vitest.",
+      },
+    ],
+    stack: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Docker", "Swagger", "Vitest"],
+    cover: { type: "logo", src: "/images/logos/url-shortener.svg", width: 512, height: 512, alt: "URL Shortener icon" },
+    links: [{ label: viewCode, href: "https://github.com/aqu1no1/nest-url-shortener" }],
   },
   {
     id: "hovercraft",
@@ -69,6 +143,7 @@ export const projects: Project[] = [
       height: 900,
       alt: "Team with the finished hovercraft",
     },
+    photos: tcc.photos,
     links: [
       { label: viewCode, href: "https://github.com/aqu1no1/hovercraft-etec" },
       {

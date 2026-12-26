@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/aqu1no1",
   githubUsername: "aqu1no1",
   linkedin: "https://www.linkedin.com/in/mauricio-aquino-b426a9265/",
-  photo: null as string | null,
+  photo: "/images/me.jpg" as string | null,
   resume: null as string | null,
   leetcodeUsername: null as string | null,
   beecrowdId: null as string | null,
