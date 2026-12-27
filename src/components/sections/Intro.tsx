@@ -87,7 +87,7 @@ export function Intro() {
             <div className="flex items-center gap-5">
               <div className="relative flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface text-[10px] text-faint">
                 {profile.photo ? (
-                  <Image src={profile.photo} alt={profile.name} fill sizes="120px" priority className="object-cover" />
+                  <Image src={profile.photo} alt={profile.name} fill sizes="120px" priority unoptimized className="object-cover" />
                 ) : (
                   <T k="photoPh" />
                 )}
