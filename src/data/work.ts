@@ -74,9 +74,9 @@ export const g4tech = {
       state: "past",
     },
     {
-      date: { en: "[Month YEAR]", pt: "[mês ANO]" },
+      date: { en: "May 2026", pt: "mai 2026" },
       badge: { en: "promoted", pt: "promovido" },
-      title: { en: "Full Stack Developer", pt: "Desenvolvedor Full Stack" },
+      title: { en: "Junior Full Stack Developer", pt: "Desenvolvedor Full Stack Júnior" },
       description: {
         en: "Owning features across front end, mobile and backend.",
         pt: "Responsável por funcionalidades no front-end, mobile e back-end.",
@@ -89,4 +89,17 @@ export const g4tech = {
     { title: "Mobile", note: "React Native" },
     { title: "Backend", note: "Node.js · APIs" },
   ],
+  aiModule: {
+    label: { en: "featured delivery", pt: "entrega em destaque" },
+    title: { en: "Generative AI module", pt: "Módulo de IA generativa" },
+    description: {
+      en: "Delivered end to end, from requirements engineering to the client, in the API and the app. Users chat with an AI about their own customers, using their own provider key, and it only reaches what they are already allowed to see.",
+      pt: "Entregue de ponta a ponta, da engenharia de requisitos ao cliente, na API e no app. O usuário conversa com uma IA sobre os próprios clientes, com a própria chave do provedor, e ela só acessa o que ele já pode ver.",
+    },
+    stack: [
+      { title: { en: "AI", pt: "IA" }, items: ["LangChain", "OpenAI", "Anthropic", "Gemini"] },
+      { title: { en: "API", pt: "API" }, items: ["NestJS", "TypeScript", "Prisma", "Server-Sent Events"] },
+      { title: { en: "Data and search", pt: "Dados e busca" }, items: ["PostgreSQL", "pgvector", "SQL Server"] },
+    ],
+  },
 };

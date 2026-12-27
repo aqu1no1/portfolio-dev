@@ -18,7 +18,7 @@ structured content (projects, road, stack, work, etc.) is described per section.
 
 - "Hi, I'm / Maurício Aquino." + lead line + story (`story` in the dictionary), buttons "See my work" / "Get in touch"
 - Terminal card: `whoami` (photo `me.jpg`, name, role) and `cat about.json` (from, now, studying, semester,
-  work, stack, languages — English level is `[level]`)
+  work, stack, languages — English level is advanced)
 
 ## Order of the home
 
@@ -43,7 +43,7 @@ At university (Java, C, C++) · Studying (.NET, Angular). Then the "Curious abou
 
 ## Projects
 
-Four featured cards (Unect PR Assistant, Currency Converter, URL Shortener, Hovercraft) and a list (TEDI, Clinic platform, Personal
+Four featured cards (Unect PR Assistant, Currency Converter, URL Shortener, Hovercraft) and a list (TEDI, Personal
 portfolio). All text, bullets, tags and links are in `src/data/projects.ts`.
 
 ## GitHub activity
@@ -85,8 +85,9 @@ Hidden (section and menu link) while both `leetcodeUsername` and `beecrowdId` ar
 - Role: see `gRole` · Sep 2025 — present · part-time · on-site · logo `g4tech.svg`
 - Description: see `gDesc`
 - Tags: React, React Native, TypeScript, Node.js, NestJS, Tailwind, Jest, Vitest
-- Career path: Sep 2025 Software Development Intern → `[month YEAR]` (promoted) Full Stack Developer
+- Career path: Sep 2025 Software Development Intern → May 2026 (promoted) Junior Full Stack Developer
 - Areas: Web (React) · Mobile (React Native) · Backend (Node.js · APIs)
+- Featured delivery: generative AI module, without the product name (`aiModule` in `src/data/work.ts`)
 
 ## Mechatronics
 
@@ -110,14 +111,10 @@ role · company. Only real ones are listed — collect more (LinkedIn recommenda
 ## Missing content
 
 - [ ] Résumé PDF (then set `resume` in `src/data/profile.ts`)
-- [ ] English level in the hero terminal (`termLanguages` in the dictionary)
-- [ ] G4tech promotion date (`g4tech.career` in `src/data/work.ts`)
-- [ ] TEDI description and repo link (`src/data/projects.ts`)
 - [ ] LeetCode username (`leetcodeUsername`); beecrowd profile ID (`beecrowdId`) and numbers (`src/data/beecrowd.json`)
 - [ ] `GITHUB_TOKEN` on Vercel so the GitHub section shows real data
 - [ ] `RESEND_API_KEY` (and a verified sender in `CONTACT_FROM_EMAIL`) so the form sends e-mails
 - [ ] More recommendations
-- [ ] 404 easter egg GIF (`[Chrollo GIF]` placeholder in `src/app/not-found.tsx`)
 - [ ] Link of the "Transparent One Dark" Zed theme (`src/data/setup.ts`, now pointing to the Zed extensions page)
 - [ ] Review the PT translations written during the build for strings that were English-only in the design
       ("Now" cards, recommendations, setup page in EN, 404 in PT)

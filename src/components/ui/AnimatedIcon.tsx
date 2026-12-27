@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type AnimatedIconName = "studying" | "building" | "reading" | "next" | "terminal";
+export type AnimatedIconName = "studying" | "building" | "reading" | "next" | "terminal" | "ai";
 
 const drawings: Record<AnimatedIconName, ReactNode> = {
   studying: (
@@ -36,6 +36,12 @@ const drawings: Record<AnimatedIconName, ReactNode> = {
     <>
       <path className="icon-prompt" d="M4 7l5 5-5 5" />
       <path className="animate-blink" d="M12 18h8" />
+    </>
+  ),
+  ai: (
+    <>
+      <path className="icon-spark" d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8z" />
+      <path className="icon-spark icon-spark-late" d="M19 3v4M17 5h4M18.5 16v4M16.5 18h4" />
     </>
   ),
 };

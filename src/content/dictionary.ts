@@ -22,7 +22,7 @@ const en = {
   photoPh: "[photo]",
   termRole: "full stack developer",
   termStudying: "Software Engineering @ UTFPR",
-  termLanguages: '"Portuguese (native)", "English ([level])"',
+  termLanguages: '"Portuguese (native)", "English (advanced)"',
 
   uRole: "Backend Developer",
   gRole: "Full Stack Developer",
@@ -134,7 +134,6 @@ const en = {
   ctA: "Let's build something,",
   ctB: "end to end.",
   resume: "Résumé (PDF)",
-  soon: "soon",
   formTopic: "what is it about?",
   formName: "Name",
   formEmail: "E-mail",
@@ -168,7 +167,6 @@ const en = {
   nfProjects: "See projects",
   nfEggLabel: "easter egg",
   nfEgg: "Not even the Phantom Troupe could steal this page back.",
-  nfEggPh: "[Chrollo GIF]",
 };
 
 export type DictionaryKey = keyof typeof en;
@@ -198,7 +196,7 @@ const pt: Dictionary = {
   photoPh: "[foto]",
   termRole: "desenvolvedor full stack",
   termStudying: "Engenharia de Software @ UTFPR",
-  termLanguages: '"Português (nativo)", "Inglês ([nível])"',
+  termLanguages: '"Português (nativo)", "Inglês (avançado)"',
 
   uRole: "Desenvolvedor Back-end",
   gRole: "Desenvolvedor Full Stack",
@@ -310,7 +308,6 @@ const pt: Dictionary = {
   ctA: "Vamos construir algo,",
   ctB: "de ponta a ponta.",
   resume: "Currículo (PDF)",
-  soon: "em breve",
   formTopic: "sobre o que é?",
   formName: "Nome",
   formEmail: "E-mail",
@@ -344,7 +341,6 @@ const pt: Dictionary = {
   nfProjects: "Ver projetos",
   nfEggLabel: "easter egg",
   nfEgg: "Nem a Trupe Fantasma conseguiria roubar esta página de volta.",
-  nfEggPh: "[GIF do Chrollo]",
 };
 
 export const dictionary = { en, pt } satisfies Record<string, Dictionary>;

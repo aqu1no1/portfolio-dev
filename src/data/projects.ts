@@ -192,34 +192,17 @@ export const projects: Project[] = [
     featured: false,
     badge: { en: "Contributing", pt: "Contribuindo" },
     role: { en: "Contributor · web, API and docs", pt: "Contribuidor · web, API e docs" },
-    description: { en: "[What TEDI is and who it serves.]", pt: "[O que é o TEDI e para quem ele é.]" },
+    description: {
+      en: "Management system for a UTFPR outreach project that teaches technology to older adults and the general public. It brings together people, classes, lessons and volunteer hours.",
+      pt: "Sistema de gestão de um projeto de extensão da UTFPR que ensina tecnologia a pessoas idosas e ao público externo. Reúne pessoas, turmas, aulas e horas dos voluntários.",
+    },
     bullets: [
       {
         en: "Contributing to the web app, the API and the documentation.",
         pt: "Contribuo no app web, na API e na documentação.",
       },
     ],
-    stack: ["TypeScript", "React", "Node.js"],
-    links: [],
-  },
-  {
-    id: "clinic-platform",
-    name: { en: "Clinic platform", pt: "Plataforma para clínicas" },
-    featured: false,
-    badge: { en: "Shipped", pt: "Entregue" },
-    role: "Unect Jr. · back-end",
-    description: {
-      en: "Backend for systems used by medical clinics, built at Unect Jr.",
-      pt: "Back-end de sistemas usados por clínicas médicas, desenvolvido na Unect Jr.",
-    },
-    bullets: [
-      { en: "REST API, authentication and business rules.", pt: "API REST, autenticação e regras de negócio." },
-      {
-        en: "Data modeling with TypeORM on PostgreSQL; tests with Jest.",
-        pt: "Modelagem de dados com TypeORM sobre PostgreSQL; testes com Jest.",
-      },
-    ],
-    stack: ["NestJS", "PostgreSQL", "Docker", "Jest"],
+    stack: ["TypeScript", "React", "NestJS", "TypeORM", "PostgreSQL"],
     links: [],
   },
   {
