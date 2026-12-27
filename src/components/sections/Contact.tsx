@@ -35,14 +35,10 @@ export function Contact() {
           <a href={profile.github} target="_blank" rel="noopener" className={pill}>
             GitHub
           </a>
-          {profile.resume ? (
+          {profile.resume && (
             <a href={profile.resume} target="_blank" rel="noopener" className={pill}>
               <T k="resume" />
             </a>
-          ) : (
-            <span aria-disabled="true" className={`${pill} cursor-not-allowed opacity-60`}>
-              <T k="resume" /> [<T k="soon" />]
-            </span>
           )}
         </div>
         <ContactForm />

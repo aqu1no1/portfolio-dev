@@ -2,8 +2,9 @@ import type { Localized, Text } from "./content";
 import type { ImageAsset } from "./media";
 
 export type ProjectCover =
-  | { type: "image"; src: string; width: number; height: number; alt: string }
-  | { type: "logo"; src: string; width: number; height: number; alt: string };
+  | ({ type: "image" } & ImageAsset)
+  | { type: "devices"; web: ImageAsset; app?: ImageAsset }
+  | { type: "chat"; avatar: string; sender: string; heading: Localized; lines: Localized[]; action: Localized; time: string };
 
 export type ProjectLink = { label: Text; href: string };
 
@@ -19,5 +20,6 @@ export type Project = {
   stack: string[];
   cover?: ProjectCover;
   photos?: ImageAsset[];
+  document?: { src: string; title: Localized };
   links: ProjectLink[];
 };

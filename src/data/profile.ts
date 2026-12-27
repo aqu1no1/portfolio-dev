@@ -13,3 +13,5 @@ export const profile = {
   leetcodeUsername: null as string | null,
   beecrowdId: null as string | null,
 };
+
+export const showProblemSolving = profile.leetcodeUsername !== null || profile.beecrowdId !== null;

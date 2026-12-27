@@ -4,6 +4,7 @@ import { setupTags, stackRows } from "@/data/stack";
 import { Section } from "@/components/ui/Section";
 import { monoHeadingClass } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { AnimatedIcon } from "@/components/ui/AnimatedIcon";
 import { TechIcon } from "@/components/ui/TechIcon";
 
 export function Stack() {
@@ -47,8 +48,8 @@ export function Stack() {
             href="/setup"
             className="lift group flex flex-wrap items-center gap-6 rounded-[20px] border border-line-strong bg-surface p-[26px] text-inherit hover:text-inherit"
           >
-            <span className="flex size-[52px] shrink-0 items-center justify-center rounded-xl bg-badge font-mono text-[15px] text-accent">
-              &gt;_
+            <span className="flex size-[52px] shrink-0 items-center justify-center rounded-xl bg-badge text-accent">
+              <AnimatedIcon name="terminal" size={24} />
             </span>
             <div className="flex min-w-[240px] grow flex-col gap-1.5">
               <span className="text-[17px] font-semibold text-ink">

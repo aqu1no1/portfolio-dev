@@ -87,7 +87,7 @@ export function Intro() {
             <div className="flex items-center gap-5">
               <div className="relative flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface text-[10px] text-faint">
                 {profile.photo ? (
-                  <Image src={profile.photo} alt={profile.name} fill sizes="120px" priority className="object-cover" />
+                  <Image src={profile.photo} alt={profile.name} fill sizes="120px" priority unoptimized className="object-cover" />
                 ) : (
                   <T k="photoPh" />
                 )}
@@ -110,7 +110,7 @@ export function Intro() {
               {",\n  "}
               <Key>studying</Key>: <Str><T k="termStudying" /></Str>
               {",\n  "}
-              <Key>semester</Key>: <span className="text-[#4ade80]">6</span>
+              <Key>semester</Key>: <span className="text-[#4ade80]">7</span>
               {",\n  "}
               <Key>work</Key>: [<Str>G4tech</Str>, <Str>Unect Jr.</Str>]
               {",\n  "}

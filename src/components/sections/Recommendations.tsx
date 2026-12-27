@@ -10,6 +10,8 @@ import { Marquee } from "@/components/ui/Marquee";
 import { Tag } from "@/components/ui/Tag";
 import { CheckIcon } from "@/components/ui/icons";
 
+const MARQUEE_MIN = 4;
+
 function RecommendationCard({ rec }: { rec: Recommendation }) {
   const { t, l } = useLanguage();
   return (
@@ -42,15 +44,18 @@ function RecommendationCard({ rec }: { rec: Recommendation }) {
 
 export function Recommendations() {
   const { t } = useLanguage();
+  const isMarquee = recommendations.length >= MARQUEE_MIN;
+  const cards = recommendations.map((rec) => <RecommendationCard key={rec.name} rec={rec} />);
+
   return (
     <Section id="recommendations">
-      <SectionHeader title={t.recT} subtitle={t.recS} aside={<span className="text-sm text-muted">{t.recHint}</span>} />
+      <SectionHeader title={t.recT} subtitle={t.recS} aside={isMarquee && <span className="text-sm text-muted">{t.recHint}</span>} />
       <Reveal>
-        <Marquee label={t.recT}>
-          {recommendations.map((rec, i) => (
-            <RecommendationCard key={i} rec={rec} />
-          ))}
-        </Marquee>
+        {isMarquee ? (
+          <Marquee label={t.recT}>{cards}</Marquee>
+        ) : (
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">{cards}</div>
+        )}
       </Reveal>
     </Section>
   );

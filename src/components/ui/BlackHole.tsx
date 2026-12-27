@@ -1,9 +1,10 @@
 type BlackHoleProps = {
   width?: number;
   className?: string;
+  animated?: boolean;
 };
 
-export function BlackHole({ width, className = "" }: BlackHoleProps) {
+export function BlackHole({ width, className = "", animated = false }: BlackHoleProps) {
   return (
     <div aria-hidden="true" className={`pointer-events-none relative ${className}`} style={{ width, maxWidth: "100%" }}>
       <svg viewBox="0 0 600 340" className="block h-auto w-full overflow-visible">
@@ -50,11 +51,20 @@ export function BlackHole({ width, className = "" }: BlackHoleProps) {
           </filter>
         </defs>
 
-        <circle cx="300" cy="168" r="150" fill="none" stroke="url(#bh-ring)" strokeWidth="26" filter="url(#bh-soft)" />
+        <circle cx="300" cy="168" r="150" fill="none" stroke="url(#bh-ring)" strokeWidth="26" filter="url(#bh-soft)" className={animated ? "bh-spin" : undefined} />
         <rect x="0" y="100" width="600" height="69" fill="url(#bh-back)" mask="url(#bh-top)" />
+        {animated && (
+          <path d="M20 168A280 44 0 0 1 580 168" pathLength={100} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" className="bh-orbit bh-orbit-back" />
+        )}
         <circle cx="300" cy="168" r="142" fill="url(#bh-glow)" className="animate-glow" />
         <circle cx="300" cy="168" r="94" fill="#000" stroke="#eff6ff" strokeWidth="2" />
         <rect x="0" y="167.5" width="600" height="68.5" fill="url(#bh-front)" mask="url(#bh-bottom)" />
+        {animated && (
+          <g fill="none" stroke="#eff6ff" strokeLinecap="round">
+            <path d="M580 168A280 44 0 0 1 20 168" pathLength={100} strokeWidth="3" className="bh-orbit" />
+            <path d="M530 168A230 32 0 0 1 70 168" pathLength={100} strokeWidth="2" className="bh-orbit bh-orbit-fast" />
+          </g>
+        )}
       </svg>
     </div>
   );

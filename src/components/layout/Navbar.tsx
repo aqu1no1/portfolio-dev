@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/content/LanguageProvider";
 import type { DictionaryKey } from "@/content/dictionary";
+import { showProblemSolving } from "@/data/profile";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
-const links: { href: string; key: DictionaryKey }[] = [
+const allLinks: { href: string; key: DictionaryKey }[] = [
   { href: "#unect", key: "nav_work" },
   { href: "#projects", key: "nav_projects" },
   { href: "#stack", key: "nav_stack" },
@@ -18,6 +19,8 @@ const links: { href: string; key: DictionaryKey }[] = [
   { href: "#contact", key: "nav_contact" },
   { href: "/setup", key: "nav_setup" },
 ];
+
+const links = allLinks.filter((link) => link.href !== "#problem-solving" || showProblemSolving);
 
 export function Navbar() {
   const { t } = useLanguage();

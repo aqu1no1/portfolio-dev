@@ -1,41 +1,43 @@
+import type { AnimatedIconName } from "@/components/ui/AnimatedIcon";
 import type { Localized, Text } from "@/types/content";
 
-export type NowItem = { title: Text; note: Text };
+export type NowItem = { title: Text; note: Text; href?: string };
 
-export type NowCard = { icon: string; label: Localized; items: NowItem[] };
+export type NowCard = { icon: AnimatedIconName; label: Localized; items: NowItem[] };
 
 export const nowUpdatedAt: Localized = { en: "Dec 2026", pt: "dez 2026" };
 
 export const now: NowCard[] = [
   {
-    icon: "∑",
+    icon: "studying",
     label: { en: "studying", pt: "estudando" },
     items: [
       {
-        title: { en: "6th semester · UTFPR", pt: "6º período · UTFPR" },
-        note: { en: "[subject you are enjoying]", pt: "[matéria que está curtindo]" },
-      },
-      {
-        title: { en: "[Topic: e.g. system design]", pt: "[Tema: ex. system design]" },
-        note: { en: "[course or source]", pt: "[curso ou fonte]" },
+        title: { en: "7th semester · 2027.1", pt: "7º período · 2027.1" },
+        note: { en: "Software Engineering · UTFPR", pt: "Engenharia de Software · UTFPR" },
       },
     ],
   },
   {
-    icon: "⌘",
+    icon: "building",
     label: { en: "building", pt: "construindo" },
+    items: [],
+  },
+  {
+    icon: "reading",
+    label: { en: "reading", pt: "lendo" },
     items: [
-      { title: "Unect PR Assistant", note: "NestJS · BullMQ · GitHub App" },
-      { title: { en: "This portfolio", pt: "Este portfólio" }, note: "Next.js · HeroUI" },
+      {
+        title: {
+          en: "Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People",
+          pt: "Entendendo Algoritmos: Um guia ilustrado para programadores e outros curiosos",
+        },
+        note: "Aditya Y. Bhargava",
+      },
     ],
   },
   {
-    icon: "¶",
-    label: { en: "reading", pt: "lendo" },
-    items: [{ title: { en: "[Book title]", pt: "[Título do livro]" }, note: { en: "[author]", pt: "[autor]" } }],
-  },
-  {
-    icon: "→",
+    icon: "next",
     label: { en: "next up", pt: "próximo passo" },
     items: [
       {

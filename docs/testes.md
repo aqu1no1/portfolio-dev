@@ -23,6 +23,7 @@
 | `src/lib/github.test.ts` | `parseGitHub`, `topLanguages`, `longestStreak` e erro de usuário inexistente |
 | `src/lib/leetcode.test.ts` | Parse da resposta GraphQL, usuário inexistente, calendário inválido |
 | `src/lib/heatmap.test.ts` | 52 semanas, níveis de cor, posição dos dias |
+| `src/lib/building.test.ts` | Filtro dos repositórios ativos e itens do card "construindo" |
 | `src/lib/beecrowd.test.ts` | Leitura do JSON e URL do perfil |
 | `src/lib/contact.test.ts` | Validação do formulário, assunto e link `mailto:` |
 | `src/lib/rate-limit.test.ts`, `src/lib/contact-limit.test.ts` | Janela deslizante, limite por visitante, teto diário e máximo de chaves |
