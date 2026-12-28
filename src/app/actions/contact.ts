@@ -15,7 +15,7 @@ export async function sendContact(_prev: ContactResult, form: FormData): Promise
   const to = process.env.CONTACT_TO_EMAIL || profile.email;
   if (!apiKey) return { status: "unconfigured", mailto: contactMailto(to, input) };
 
-  const visitor = (await headers()).get("x-real-ip") ?? "unknown";
+  const visitor = (await headers()).get("cf-connecting-ip") ?? "unknown";
   if (!allowContact(visitor)) return { status: "limited", values: input };
 
   try {
