@@ -11,13 +11,19 @@ export type UnectEvent = {
 const londrinaJunior = {
   title: "Londrina Júnior",
   date: "2026.2",
-  caption: { en: "Unect Jr. at the Londrina Júnior event", pt: "Unect Jr. no evento Londrina Júnior" },
+  caption: {
+    en: "Regional gathering of junior enterprises, with talks and networking, in Londrina",
+    pt: "Encontro de empresas juniores da região, com palestras e networking, em Londrina",
+  },
 };
 
 const idealize = {
   title: "Idealize",
   date: "2026.2",
-  caption: { en: "Junior enterprise awards event", pt: "Evento de premiação de empresas juniores" },
+  caption: {
+    en: "Annual awards for the region's junior enterprises, in Londrina",
+    pt: "Premiação anual das empresas juniores da região, em Londrina",
+  },
 };
 
 export const events: UnectEvent[] = [
