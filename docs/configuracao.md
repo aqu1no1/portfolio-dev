@@ -31,6 +31,15 @@ Os tipos dessas variáveis estão em `src/types/env.d.ts`.
   mesmo limite.
 - A contagem fica em memória: zera ao reiniciar e vale para uma única instância.
 
+## Cabeçalhos de segurança
+
+O `next.config.ts` envia CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` e
+`Permissions-Policy` em todas as respostas. O teste da imagem na CI confere se eles existem.
+
+- A CSP só aceita recursos do próprio site. Para usar imagem, script, fonte ou iframe externo, libere o domínio nela.
+- `'unsafe-inline'` é necessário porque as páginas são estáticas e o Next.js injeta scripts sem nonce.
+- `frame-ancestors` e `X-Frame-Options` aceitam o próprio site por causa do PDF do TCC, aberto em um iframe.
+
 ## Conteúdo
 
 Tudo o que aparece na página é editável sem mexer em componentes:
