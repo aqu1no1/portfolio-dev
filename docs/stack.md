@@ -6,7 +6,7 @@ Versões instaladas (ver `pnpm-lock.yaml`). Node.js 24.
 
 | Biblioteca | Versão | Função |
 | --- | --- | --- |
-| `next` | 16.3.8 | Framework (App Router, geração estática, Server Actions, `next/image`, `next/font`, OG image) |
+| `next` | 16.4.6 | Framework (App Router, geração estática, Server Actions, `next/image`, `next/font`, OG image) |
 | `react` / `react-dom` | 19.2.8 | UI; `useActionState` no formulário de contato |
 | `tailwindcss` + `@tailwindcss/postcss` | 4.3.3 | Estilos; tokens em `@theme` no `src/app/globals.css` |
 | `@heroui/react` / `@heroui/styles` | 3.2.6 | `Modal` (TCC e lightbox) e `Tabs` (LeetCode/beecrowd) |
@@ -24,7 +24,7 @@ Versões instaladas (ver `pnpm-lock.yaml`). Node.js 24.
 | `@testing-library/react` + `@testing-library/dom` | 16.3.3 | Teste do `LanguageProvider` |
 | `jsdom` | 30.1.1 | Ambiente de DOM dos testes |
 | `@vitejs/plugin-react` | 6.1.1 | JSX nos testes |
-| `eslint` + `eslint-config-next` | 9.39.5 / 16.3.8 | Lint (`core-web-vitals` + TypeScript) |
+| `eslint` + `eslint-config-next` | 9.39.5 / 16.4.6 | Lint (`core-web-vitals` + TypeScript) |
 
 ## Serviços externos
 
