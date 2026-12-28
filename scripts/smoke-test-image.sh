@@ -43,5 +43,12 @@ asset=$(curl -fs --max-time 10 "$url/" | grep -o '/_next/static/[^"\\]*\.css' | 
 [ -n "$asset" ] || fail "no stylesheet found in the home page"
 expect_status "$asset" 200
 
+response_headers=$(curl -fsI --max-time 10 "$url/")
+for header in content-security-policy strict-transport-security x-content-type-options \
+  x-frame-options referrer-policy permissions-policy; do
+  printf '%s\n' "$response_headers" | grep -qi "^$header:" || fail "missing header $header"
+  echo "ok: header $header"
+done
+
 [ "$("$engine" exec "$name" id -u)" != 0 ] || fail "the container runs as root"
 echo "smoke test passed"
