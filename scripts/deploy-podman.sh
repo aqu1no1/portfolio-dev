@@ -1,9 +1,11 @@
 #!/bin/sh
 set -eu
 
-image="${1:?usage: deploy-podman.sh IMAGE PORT RUNTIME_ENV}"
-port="${2:?missing port}"
-runtime_env="${3:?missing runtime env file}"
+registry_image="${1:?usage: deploy-podman.sh IMAGE DIGEST PORT RUNTIME_ENV AUTH_FILE}"
+digest="${2:?missing digest}"
+port="${3:?missing port}"
+runtime_env="${4:?missing runtime env file}"
+auth_file="${5:?missing registry auth file}"
 
 case "$port" in
   *[!0-9]*) echo 'invalid port' >&2; exit 64 ;;
@@ -14,12 +16,21 @@ repository=localhost/portfolio-dev
 active=portfolio-dev
 candidate="$active-candidate"
 previous="$active-previous"
+image="$repository:${registry_image##*:}"
 
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 if [ "${DEPLOY_LOCK_HELD:-0}" != 1 ]; then
   exec flock --exclusive --wait 30 --close "$XDG_RUNTIME_DIR/$active.lock" \
     env DEPLOY_LOCK_HELD=1 sh "$0" "$@"
 fi
+
+pull() {
+  timeout 600 podman pull --quiet --authfile "$auth_file" "$registry_image" >/dev/null
+  podman image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$registry_image" |
+    grep -qF "@$digest" || { echo 'image digest does not match' >&2; return 1; }
+  podman tag "$registry_image" "$image"
+  podman untag "$registry_image" "$registry_image"
+}
 
 start() {
   name=$1
@@ -86,6 +97,7 @@ if podman container exists "$previous"; then
   fi
 fi
 
+pull
 remove "$candidate"
 start "$candidate"
 ready "$candidate"
