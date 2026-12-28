@@ -3,7 +3,8 @@
 O deploy é manual, pelo botão do workflow `.github/workflows/deploy.yml`.
 
 ```text
-botão → CI → imagem → smoke test → SSH → candidato → troca → nginx (80/443) → 127.0.0.1:3000
+botão → CI → imagem → smoke test → SSH → candidato → troca
+visitante → Cloudflare → túnel (cloudflared) → 127.0.0.1:3000
 ```
 
 ## Como funciona
@@ -18,10 +19,10 @@ A VPS guarda duas imagens: `portfolio-dev:active` e `portfolio-dev:previous`.
 
 ## Preparar a VPS (uma vez)
 
-Exemplo para Debian/Ubuntu, com o nginx já instalado:
+Exemplo para Debian/Ubuntu:
 
 ```bash
-sudo apt install podman uidmap certbot python3-certbot-nginx
+sudo apt install podman uidmap
 sudo adduser --disabled-password --gecos "" deploy
 sudo loginctl enable-linger deploy
 ```
@@ -38,17 +39,27 @@ No PC, crie uma chave só para o deploy e coloque a parte pública em `/home/dep
 ssh-keygen -t ed25519 -N "" -C portfolio-deploy -f ~/.ssh/portfolio_deploy
 ```
 
-Copie `deploy/nginx.conf` para `/etc/nginx/sites-available/aquino-dev.com.br` e ative:
+### Túnel da Cloudflare
+
+O `cloudflared` abre a conexão de dentro da VPS para a Cloudflare. As portas 80 e 443 ficam fechadas, e o DNS não
+mostra o IP do servidor. Instale pelo repositório oficial:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/aquino-dev.com.br /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
+sudo mkdir -p --mode=0755 /usr/share/keyrings
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list
+sudo apt update && sudo apt install cloudflared
 ```
 
-O arquivo limita os `POST` a 10 por minuto por IP, com folga de 5; o excesso recebe `429`. Também envia o
-`X-Real-IP`, que o site usa para limitar as mensagens do formulário.
+No painel da Cloudflare, crie um túnel do tipo `cloudflared` e rode na VPS o comando de instalação do serviço que
+ele mostrar. O token desse comando funciona como senha: não o coloque no repositório nem em issues.
 
-Se a porta 3000 já estiver em uso, mude no `proxy_pass` e na variável `APP_PORT`.
+O endereço público só entra depois do primeiro deploy, em [Publicar](#publicar).
+
+Na zona do domínio, ligue *Always Use HTTPS* e desligue *Email Address Obfuscation*, que altera o HTML da página e
+pode causar erro de hidratação no React.
+
+A Cloudflare envia o IP do visitante em `CF-Connecting-IP`, que o site usa para limitar as mensagens do formulário.
 
 ## Configurar o GitHub (uma vez)
 
@@ -69,17 +80,16 @@ Em *Settings → Environments*, crie `production` e limite os deploys à branch 
 
 *Actions → Deploy → Run workflow*, a partir da `main`, com a ref desejada.
 
-No primeiro deploy, teste na VPS antes de mudar o DNS:
+No primeiro deploy, teste na VPS antes de abrir o site ao público:
 
 ```bash
-curl -I -H "Host: aquino-dev.com.br" http://127.0.0.1/
+curl -I http://127.0.0.1:3000/
 ```
 
-Depois aponte o DNS para a VPS e emita o certificado:
+Depois, no túnel, adicione o endereço público `aquino-dev.com.br` apontando para `http://localhost:3000`. A Cloudflare
+cria o registro DNS e cuida do certificado. Não crie um registro `A` com o IP da VPS.
 
-```bash
-sudo certbot --nginx -d aquino-dev.com.br
-```
+Se usar outra porta em `APP_PORT`, mude também no túnel.
 
 ## Voltar uma versão
 
