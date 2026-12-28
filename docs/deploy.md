@@ -38,10 +38,10 @@ No PC, crie uma chave só para o deploy e coloque a parte pública em `/home/dep
 ssh-keygen -t ed25519 -N "" -C portfolio-deploy -f ~/.ssh/portfolio_deploy
 ```
 
-Copie `deploy/nginx.conf` para `/etc/nginx/sites-available/aquino.dev` e ative:
+Copie `deploy/nginx.conf` para `/etc/nginx/sites-available/aquino-dev.com.br` e ative:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/aquino.dev /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/aquino-dev.com.br /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -72,13 +72,13 @@ Em *Settings → Environments*, crie `production` e limite os deploys à branch 
 No primeiro deploy, teste na VPS antes de mudar o DNS:
 
 ```bash
-curl -I -H "Host: aquino.dev" http://127.0.0.1/
+curl -I -H "Host: aquino-dev.com.br" http://127.0.0.1/
 ```
 
-Depois aponte o DNS para a VPS e emita o certificado. Domínios `.dev` só abrem em HTTPS no navegador:
+Depois aponte o DNS para a VPS e emita o certificado:
 
 ```bash
-sudo certbot --nginx -d aquino.dev
+sudo certbot --nginx -d aquino-dev.com.br
 ```
 
 ## Voltar uma versão
