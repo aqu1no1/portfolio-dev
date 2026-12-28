@@ -3,15 +3,16 @@
 O deploy é manual, pelo botão do workflow `.github/workflows/deploy.yml`.
 
 ```text
-botão → CI → imagem → smoke test → SSH → candidato → troca
+botão → CI → imagem → smoke test → GHCR → VPS baixa → candidato → troca
 visitante → Cloudflare → túnel (cloudflared) → 127.0.0.1:3000
 ```
 
 ## Como funciona
 
 1. O workflow valida a ref escolhida com a mesma CI dos PRs.
-2. Gera a imagem com o SHA do commit na tag, testa e guarda por 3 dias como artefato.
-3. Envia imagem, variáveis e `scripts/deploy-podman.sh` por SSH. A VPS não faz build.
+2. Gera a imagem com o SHA do commit na tag, testa e envia para o GHCR, o registro de imagens do GitHub.
+3. Envia por SSH só as variáveis, um acesso temporário ao registro e `scripts/deploy-podman.sh`. A VPS baixa a imagem
+   e confere o digest. Ela não faz build.
 4. O script sobe um container candidato, sem porta exposta, e espera a home responder.
 5. Só então troca o container ativo, com alguns segundos de queda. Se o novo falhar, o anterior volta.
 
@@ -90,6 +91,9 @@ Depois, no túnel, adicione o endereço público `aquino-dev.com.br` apontando p
 cria o registro DNS e cuida do certificado. Não crie um registro `A` com o IP da VPS.
 
 Se usar outra porta em `APP_PORT`, mude também no túnel.
+
+Depois do primeiro envio, deixe o pacote `portfolio-dev` público em *Packages → portfolio-dev → Package settings →
+Change visibility*. Pacotes públicos não contam na cota de armazenamento. A mudança não pode ser desfeita.
 
 ## Voltar uma versão
 
