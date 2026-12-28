@@ -24,6 +24,7 @@
 | `src/lib/leetcode.test.ts` | Parse da resposta GraphQL, usuário inexistente, calendário inválido |
 | `src/lib/heatmap.test.ts` | 52 semanas, níveis de cor, posição dos dias |
 | `src/lib/building.test.ts` | Filtro dos repositórios ativos e itens do card "construindo" |
+| `src/lib/with-sample.test.ts` | Novas tentativas no build, uso dos dados de exemplo e erro em produção |
 | `src/lib/beecrowd.test.ts` | Leitura do JSON e URL do perfil |
 | `src/lib/contact.test.ts` | Validação do formulário, assunto e link `mailto:` |
 | `src/lib/rate-limit.test.ts`, `src/lib/contact-limit.test.ts` | Janela deslizante, limite por visitante, teto diário e máximo de chaves |

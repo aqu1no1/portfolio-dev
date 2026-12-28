@@ -70,8 +70,9 @@ textos de conteúdo usam `{ en, pt }` direto nos arquivos de `src/data/`. Não h
   podem ser traduzidas em `pinnedDescriptions` (`data/github.ts`).
 - **LeetCode** (`lib/leetcode.ts`): igual ao GitHub, com amostra quando não há `leetcodeUsername`.
 - **beecrowd** (`lib/beecrowd.ts`): lê `data/beecrowd.json`.
-- Em build e em desenvolvimento, falhas de rede caem nos dados de exemplo; em produção o erro sobe e o Next
-  mantém a última versão boa do cache.
+- No build, cada busca é tentada até 3 vezes antes de cair nos dados de exemplo; em desenvolvimento, uma vez. Em
+  produção o erro sobe e o Next mantém a última versão boa do cache.
+- Buscas `GET` precisam de `signal`: sem ele, o Next reaproveita a resposta com falha e a nova tentativa não acontece.
 
 ## Formulário de contato
 

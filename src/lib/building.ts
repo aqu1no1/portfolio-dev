@@ -40,6 +40,7 @@ async function fetchBuilding(): Promise<NowItem[]> {
   const token = process.env.GITHUB_TOKEN;
   const res = await fetch(`https://api.github.com/users/${profile.githubUsername}/repos?sort=pushed&per_page=30`, {
     headers: { Accept: "application/vnd.github+json", ...(token && { Authorization: `Bearer ${token}` }) },
+    signal: AbortSignal.timeout(10_000),
     next: { revalidate: REVALIDATE_SECONDS, tags: ["github"] },
   });
   if (!res.ok) throw new Error(`GitHub repos: HTTP ${res.status}`);
