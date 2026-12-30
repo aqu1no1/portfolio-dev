@@ -14,7 +14,7 @@ const en = {
   leadA: "Full stack developer and Software Engineering student who likes to follow a project",
   leadB: "from the database to the screen.",
   story:
-    "I'm originally from São Bernardo do Campo, São Paulo, and moved to Cornélio Procópio to study at UTFPR, a federal university in Paraná. I took my technical degree in mechatronics at Etec Lauro Gomes. The course included programming, and that's where I decided to follow this path and found my place in software engineering.",
+    "I was born in São Paulo, lived in São Bernardo do Campo and moved to Cornélio Procópio to study at the Federal University of Technology – Paraná (UTFPR). I took my technical degree in mechatronics at Etec Lauro Gomes. The course included programming, and that's where I decided to follow this path and found my place in software engineering.",
   btnWork: "See my work",
   btnTouch: "Get in touch",
   scroll: "scroll",
@@ -129,7 +129,6 @@ const en = {
   recT: "Recommendations",
   recS: "What people I work and study with say about me.",
   recHint: "Hover to pause",
-  approved: "approved",
 
   ctA: "Let's build something,",
   ctB: "end to end.",
@@ -188,7 +187,7 @@ const pt: Dictionary = {
   leadA: "Desenvolvedor full stack e estudante de Engenharia de Software que gosta de acompanhar um projeto",
   leadB: "do banco de dados até a tela.",
   story:
-    "Sou natural de São Bernardo do Campo, em São Paulo, e vim para Cornélio Procópio para estudar na UTFPR, universidade federal do Paraná. Fiz e concluí o técnico em mecatrônica na Etec Lauro Gomes. O curso tinha uma parte de programação, e foi ali que decidi seguir essa área e me encontrei na engenharia de software.",
+    "Sou natural de São Paulo, morava em São Bernardo do Campo e me mudei para Cornélio Procópio para estudar na Universidade Tecnológica Federal do Paraná (UTFPR). Fiz e concluí o técnico em mecatrônica na Etec Lauro Gomes. O curso tinha uma parte de programação, e foi ali que decidi seguir essa área e me encontrei na engenharia de software.",
   btnWork: "Ver meus projetos",
   btnTouch: "Entrar em contato",
   scroll: "role",
@@ -303,7 +302,6 @@ const pt: Dictionary = {
   recT: "Recomendações",
   recS: "O que dizem sobre mim as pessoas com quem trabalho e estudo.",
   recHint: "Passe o mouse para pausar",
-  approved: "aprovado",
 
   ctA: "Vamos construir algo,",
   ctB: "de ponta a ponta.",

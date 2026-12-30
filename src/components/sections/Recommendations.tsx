@@ -8,33 +8,31 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { Marquee } from "@/components/ui/Marquee";
 import { Tag } from "@/components/ui/Tag";
-import { CheckIcon } from "@/components/ui/icons";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
 
 const MARQUEE_MIN = 4;
 
 function RecommendationCard({ rec }: { rec: Recommendation }) {
-  const { t, l } = useLanguage();
+  const { l } = useLanguage();
   return (
     <article className="lift box-border flex min-h-[340px] w-full flex-col gap-[18px] rounded-[20px] border border-line bg-surface p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#052e1a] px-3 py-1 font-mono text-xs text-[#86efac]">
-          <CheckIcon />
-          {t.approved}
-        </span>
-        <Tag className="px-3 py-1">{l(rec.context)}</Tag>
-      </div>
-      <p className="m-0 grow text-[17px] leading-relaxed text-text">“{l(rec.comment)}”</p>
-      <div className="flex flex-wrap gap-1.5">
-        {rec.traits.map((trait) => (
-          <Tag key={l(trait)}>#{l(trait)}</Tag>
-        ))}
-      </div>
+      <Tag className="self-start px-3 py-1">{l(rec.context)}</Tag>
+      <p className="m-0 grow whitespace-pre-line text-[17px] leading-relaxed text-text">“{l(rec.comment)}”</p>
       <div className="flex items-center gap-3 border-t border-line pt-4">
         <div className="relative flex size-[46px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-badge text-sm font-semibold text-badge-ink">
           {rec.photo ? <Image src={rec.photo} alt={rec.name} fill sizes="46px" className="object-cover" /> : rec.initials}
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="font-semibold text-ink">{rec.name}</span>
+          <a
+            href={rec.linkedin}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${rec.name} · LinkedIn`}
+            className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline"
+          >
+            {rec.name}
+            <ArrowUpRightIcon />
+          </a>
           <span className="text-sm text-muted">{l(rec.role)}</span>
         </div>
       </div>

@@ -62,11 +62,6 @@ export const ChevronRightIcon = (p: P) => (
     <path d="M9 18l6-6-6-6" />
   </Icon>
 );
-export const CheckIcon = (p: P) => (
-  <Icon size={14} strokeWidth={2.4} {...p}>
-    <path d="M20 6L9 17l-5-5" />
-  </Icon>
-);
 export const MenuIcon = (p: P) => (
   <Icon {...p}>
     <path d="M4 7h16" />
