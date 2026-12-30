@@ -8,7 +8,7 @@ structured content (projects, road, stack, work, etc.) is described per section.
 
 - Name: **Maurício Aquino** (logo: `aquino.dev`)
 - Full name (TCC): Mauricio Alves de Aquino
-- From: São Bernardo do Campo, SP. Lives in Cornélio Procópio, PR
+- From: São Paulo, SP (lived in São Bernardo do Campo). Lives in Cornélio Procópio, PR
 - Email: `contato.aqu1no1dev@gmail.com`
 - GitHub: https://github.com/aqu1no1
 - LinkedIn: https://www.linkedin.com/in/mauricio-aquino-b426a9265/
@@ -101,12 +101,16 @@ Hidden (section and menu link) while both `leetcodeUsername` and `beecrowdId` ar
 
 ## Recommendations
 
-Grid with up to three cards, infinite marquee from four on. Each card: "approved" badge, context tag, comment, trait tags, initials/photo, name,
-role · company. Only real ones are listed — collect more (LinkedIn recommendations) and ask permission.
+Grid with up to three cards, infinite marquee from four on. Each card: context tag, comment, initials/photo, name
+(links to LinkedIn), role · company. Only real ones are listed — collect more (LinkedIn recommendations) and ask permission.
 
-| Context | Name | Role | Traits |
-| --- | --- | --- | --- |
-| work · G4tech | Guilherme Andriotti | Junior Developer · G4tech | fast learner, always evolving, team player |
+| Context | Name | Role |
+| --- | --- | --- |
+| work · G4tech | Guilherme Andriotti | Junior Developer · G4tech |
+| work · G4tech | Henrique Godoy | Product Manager, Business Developer · G4tech |
+| junior enterprise · Unect Jr. | Thiago Graciano | Front-end Advisor, incoming Management Manager (2027.1) · Unect Jr. |
+| work · G4tech | Otávio Luiz Gonzaga | Junior Full Stack Developer · G4tech |
+| university · Software Engineering | Vinicius Antonio de Oliveira | Junior Developer · BIP Brasil |
 
 ## Missing content
 
@@ -114,7 +118,6 @@ role · company. Only real ones are listed — collect more (LinkedIn recommenda
 - [ ] LeetCode username (`leetcodeUsername`); beecrowd profile ID (`beecrowdId`) and numbers (`src/data/beecrowd.json`)
 - [ ] `GITHUB_TOKEN` on Vercel so the GitHub section shows real data
 - [ ] `RESEND_API_KEY` (and a verified sender in `CONTACT_FROM_EMAIL`) so the form sends e-mails
-- [ ] More recommendations
 - [ ] Link of the "Transparent One Dark" Zed theme (`src/data/setup.ts`, now pointing to the Zed extensions page)
 - [ ] Review the PT translations written during the build for strings that were English-only in the design
       ("Now" cards, recommendations, setup page in EN, 404 in PT)

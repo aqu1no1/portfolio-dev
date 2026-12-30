@@ -104,7 +104,7 @@ export function Intro() {
             </span>
             <pre className="m-0 font-mono whitespace-pre text-text">
               {"{\n  "}
-              <Key>from</Key>: <Str>São Bernardo do Campo, SP</Str>
+              <Key>from</Key>: <Str>São Paulo, SP</Str>
               {",\n  "}
               <Key>now</Key>: <Str>Cornélio Procópio, PR</Str>
               {",\n  "}
